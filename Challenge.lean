@@ -104,7 +104,7 @@ def tableSix : ZMod 2 → ZMod 6 → Fin 6
 noncomputable def sixColoring (n : ℤ) : Fin 6 :=
   tableSix (n : ZMod 2) (Int.floor (3 * (n : ℝ) * phi) : ZMod 6)
 
-/-! ## Compared Theorems (9 statements: 6 core + 3 auxiliary) -/
+/-! ## Compared Theorems (14 statements, 9 core and 5 auxiliary) -/
 
 /-- Core (C1): for every `m ≥ 1` (in particular every `m ≥ 4`), `G(ℤ, D_m)` is not
     4-colorable. -/
@@ -112,7 +112,7 @@ theorem not_four_colorable (m : ℕ) (hm : 1 ≤ m) :
     ¬ FibTailColorable m 4 := by
   sorry
 
-/-- Auxiliary: exact Binet-type shift identity `F_j · φ = F_{j+1} - ψ^j` for all `j : ℕ`. -/
+/-- Auxiliary (A1): exact Binet-type shift identity `F_j · φ = F_{j+1} - ψ^j` for all `j : ℕ`. -/
 theorem fib_mul_phi_eq (j : ℕ) :
     (Nat.fib j : ℝ) * phi = (Nat.fib (j + 1) : ℝ) - psi ^ j := by
   sorry
@@ -128,13 +128,13 @@ theorem exact_five_colors_of_ge_four (m : ℕ) (hm : 4 ≤ m) :
     FibTailColorable m 5 ∧ ¬ FibTailColorable m 4 := by
   sorry
 
-/-- Auxiliary (C4 small witness): the 13-vertex induced subgraph `{0, ..., 12}` of
+/-- Auxiliary (A2, finite obstruction for m = 2): the 13-vertex induced subgraph `{0, ..., 12}` of
     `G(ℤ, D_2)` is not 5-colorable. -/
 theorem not_five_colorable_two_on_thirteen :
     ¬ ∃ c : Fin 13 → Fin 5, IsProperFiniteColoring 2 5 13 c := by
   sorry
 
-/-- Auxiliary (C4 sharpness): the 36-vertex induced subgraph `{0, ..., 35}` of
+/-- Auxiliary (A3, sharpness for m = 3): the 36-vertex induced subgraph `{0, ..., 35}` of
     `G(ℤ, D_3)` is 5-colorable (showing the 37-vertex lower bound is sharp). -/
 theorem five_colorable_three_on_thirty_six :
     ∃ c : Fin 36 → Fin 5, IsProperFiniteColoring 3 5 36 c := by
@@ -155,6 +155,39 @@ theorem sixColoring_isProper (m : ℕ) (hm : 2 ≤ m) :
 theorem exact_six_colors_two_and_three :
     (FibTailColorable 2 6 ∧ ¬ FibTailColorable 2 5) ∧
     (FibTailColorable 3 6 ∧ ¬ FibTailColorable 3 5) := by
+  sorry
+
+/-! ## Exact four-color threshold on finite intervals -/
+
+/-- C8. No four-coloring exists on T = 2 F_(s+3) − 1 vertices. -/
+theorem not_four_colorable_at_threshold (m : ℕ) (hm : 4 ≤ m) :
+    let s := if m % 3 = 1 then m + 1 else m
+    ¬ ∃ C : Fin (2 * Nat.fib (s + 3) - 1) → Fin 4,
+      IsProperFiniteColoring m 4 (2 * Nat.fib (s + 3) - 1) C := by
+  sorry
+
+/-- C9. One fewer vertex admits a four-coloring, including all original tail distances. -/
+theorem four_colorable_below_threshold (m : ℕ) (hm : 4 ≤ m) :
+    let s := if m % 3 = 1 then m + 1 else m
+    ∃ C : Fin (2 * Nat.fib (s + 3) - 2) → Fin 4,
+      IsProperFiniteColoring m 4 (2 * Nat.fib (s + 3) - 2) C := by
+  sorry
+
+/-- C7. Exact criterion for an interval of any size, including zero. -/
+theorem finite_four_colorable_iff (m N : ℕ) (hm : 4 ≤ m) :
+    let s := if m % 3 = 1 then m + 1 else m
+    (∃ C : Fin N → Fin 4, IsProperFiniteColoring m 4 N C) ↔
+      N < 2 * Nat.fib (s + 3) - 1 := by
+  sorry
+
+/- A4. For m = 3 the first 37 vertices forbid five colors. -/
+theorem not_five_colorable_three_on_thirty_seven :
+    ¬ ∃ c : Fin 37 → Fin 5, IsProperFiniteColoring 3 5 37 c := by
+  sorry
+
+/- A5. For m = 2 five colors suffice on the first 12 vertices. -/
+theorem five_colorable_two_on_twelve :
+    ∃ c : Fin 12 → Fin 5, IsProperFiniteColoring 2 5 12 c := by
   sorry
 
 end FibonacciTailDistanceGraphs

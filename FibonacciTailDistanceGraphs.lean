@@ -4,3 +4,4 @@ public import FibonacciTailDistanceGraphs.Defs
 public import FibonacciTailDistanceGraphs.LowerBoundFour
 public import FibonacciTailDistanceGraphs.UpperBoundTables
 public import FibonacciTailDistanceGraphs.FiniteRefutation
+public import FibonacciTailDistanceGraphs.FiniteThreshold

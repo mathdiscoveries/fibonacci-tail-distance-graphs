@@ -1,0 +1,6 @@
+{
+  "discipline": "pure-math",
+  "spec_file": "Challenge.lean",
+  "revision_spec_author": {},
+  "author_note": "The 37-vertex proof is inherited. Its exposure in Challenge, the 12-vertex witness, and the three threshold claims are part of the revision."
+}

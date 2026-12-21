@@ -10,7 +10,12 @@
     "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six",
     "FibonacciTailDistanceGraphs.not_five_colorable_three",
     "FibonacciTailDistanceGraphs.sixColoring_isProper",
-    "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three"
+    "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three",
+    "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+    "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+    "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+    "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven",
+    "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve"
   ],
   "definition_names": [],
   "permitted_axioms": [

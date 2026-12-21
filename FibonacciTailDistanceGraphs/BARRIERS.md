@@ -1,9 +1,9 @@
 # Outside-Lean Barriers (`FibonacciTailDistanceGraphs`)
 
-**Outside-Lean barriers: 0** (100% pure-kernel Lean 4 coverage).
+**Outside-Lean barriers: 0** (14 of 14 compared statements proved in Lean 4).
 
-All 9 tracked claims (6 core chromatic-number theorems C1–C6 and 3 auxiliary shift/witness/sharpness
-theorems A1–A3) are formalized unconditionally in pure-kernel Lean 4 (`v4.35.0` + targeted Mathlib
+All 14 tracked claims (9 core chromatic-number theorems C1–C9 and 5 auxiliary shift/witness/sharpness
+theorems A1–A5) are formalized unconditionally in pure-kernel Lean 4 (`v4.35.0` + targeted Mathlib
 imports) with zero external hypotheses, zero `sorry` outside `Challenge.lean` Comparator stubs,
 zero `native_decide`, and Lean's standard three axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
 In particular, both the 13-vertex `m = 2` and 37-vertex `m = 3` non-5-colorability lower bounds are

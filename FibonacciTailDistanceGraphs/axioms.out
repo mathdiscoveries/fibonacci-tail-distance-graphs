@@ -36,3 +36,198 @@ FibonacciTailDistanceGraphs.exact_six_colors_two_and_three : (FibonacciTailDista
     ¬FibonacciTailDistanceGraphs.FibTailColorable 2 5) ∧
   FibonacciTailDistanceGraphs.FibTailColorable 3 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 3 5
 'FibonacciTailDistanceGraphs.exact_six_colors_two_and_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.not_four_colorable_at_threshold : ∀ (m : ℕ),
+  4 ≤ m →
+    have s := if m % 3 = 1 then m + 1 else m;
+    ¬∃ C, FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 (2 * Nat.fib (s + 3) - 1) C
+'FibonacciTailDistanceGraphs.not_four_colorable_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.four_colorable_below_threshold : ∀ (m : ℕ),
+  4 ≤ m →
+    have s := if m % 3 = 1 then m + 1 else m;
+    ∃ C, FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 (2 * Nat.fib (s + 3) - 2) C
+'FibonacciTailDistanceGraphs.four_colorable_below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.finite_four_colorable_iff : ∀ (m N : ℕ),
+  4 ≤ m →
+    have s := if m % 3 = 1 then m + 1 else m;
+    (∃ C, FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 N C) ↔ N < 2 * Nat.fib (s + 3) - 1
+'FibonacciTailDistanceGraphs.finite_four_colorable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.Across.residue : ∀ {b c x y : ℕ},
+  FibonacciTailDistanceGraphs.Threshold.Across b c x y → x + b ≡ y [MOD c]
+'FibonacciTailDistanceGraphs.Threshold.Across.residue' depends on axioms: [propext]
+@FibonacciTailDistanceGraphs.Threshold.bits_eq : ∀ {i j u v : ℕ},
+  FibonacciTailDistanceGraphs.Threshold.bits i j = FibonacciTailDistanceGraphs.Threshold.bits u v →
+    i % 2 = u % 2 ∧ j % 2 = v % 2
+'FibonacciTailDistanceGraphs.Threshold.bits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.classify : ∀ {m s b c : ℕ},
+  (s = if m % 3 = 1 then m + 1 else m) →
+    b = Nat.fib (s + 1) →
+      c = Nat.fib (s + 2) →
+        ∀ {x y j : ℕ},
+          y < 2 * (b + c) - 2 →
+            m ≤ j →
+              y = x + Nat.fib j →
+                s ≠ m ∧ y + c = x + 2 * b ∨ y + b = x + c ∨ y = x + b ∨ y = x + c ∨ y = x + b + c ∨ y = x + b + 2 * c
+'FibonacciTailDistanceGraphs.Threshold.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.Threshold.column_construction : ∀ (b c : ℕ),
+  5 ≤ b →
+    b + 4 ≤ c →
+      c + 3 ≤ 2 * b →
+        b.Coprime c →
+          c % 2 = 1 →
+            ∃ C,
+              ∀ (x y : ℕ),
+                x < 2 * (b + c) - 2 →
+                  y < 2 * (b + c) - 2 →
+                    y = x + c ∨
+                        FibonacciTailDistanceGraphs.Threshold.Across b c x y ∨
+                          FibonacciTailDistanceGraphs.Threshold.Across b c y x →
+                      C x ≠ C y
+'FibonacciTailDistanceGraphs.Threshold.column_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.column_order : ∀ {b c : ℕ},
+  5 ≤ b →
+    b + 4 ≤ c →
+      c + 3 ≤ 2 * b →
+        b.Coprime c →
+          ∃ k I,
+            2 < k ∧
+              k + 2 < c ∧
+                (∀ (x : ℕ), I x < c) ∧
+                  (∀ (x : ℕ), I (x + c) = I x) ∧
+                    (∀ (x y : ℕ), x + b ≡ y [MOD c] → I x + 1 = I y ∨ I x + 1 = I y + c) ∧
+                      ∀ (x : ℕ), I x = 0 ∨ I x = k → x ≡ b - 2 [MOD c] ∨ x ≡ b - 1 [MOD c]
+'FibonacciTailDistanceGraphs.Threshold.column_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.construct : ∀ {m s : ℕ},
+  4 ≤ m →
+    (s = if m % 3 = 1 then m + 1 else m) →
+      ∃ C,
+        ∀ (x y j : ℕ), x < 2 * Nat.fib (s + 3) - 2 → y < 2 * Nat.fib (s + 3) - 2 → m ≤ j → y = x + Nat.fib j → C x ≠ C y
+'FibonacciTailDistanceGraphs.Threshold.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.coord_pos : ∀ {b n x : ℕ}, 0 < x → x < n → ∀ {i : ℕ}, b * i ≡ x [MOD n] → 0 < i
+'FibonacciTailDistanceGraphs.Threshold.coord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.coord_step : ∀ {b n x y : ℕ},
+  b.Coprime n → ∀ {i j : ℕ}, b * i ≡ x [MOD n] → b * j ≡ y [MOD n] → x + b ≡ y [MOD n] → i + 1 ≡ j [MOD n]
+'FibonacciTailDistanceGraphs.Threshold.coord_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.coordinates : ∀ {b n : ℕ},
+  b.Coprime n → 0 < n → ∃ I, ∀ (x : ℕ), I x < n ∧ b * I x ≡ x [MOD n]
+'FibonacciTailDistanceGraphs.Threshold.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.end_levels : ∀ {b c x y : ℕ},
+  5 ≤ b →
+    b + 4 ≤ c →
+      c + 3 ≤ 2 * b →
+        x < 2 * (b + c) - 2 →
+          y < 2 * (b + c) - 2 →
+            FibonacciTailDistanceGraphs.Threshold.Across b c x y →
+              (x ≡ b - 2 [MOD c] ∨ x ≡ b - 1 [MOD c] →
+                  FibonacciTailDistanceGraphs.Threshold.level c x ≤ 2 ∧
+                    (FibonacciTailDistanceGraphs.Threshold.level c x = 2 →
+                      FibonacciTailDistanceGraphs.Threshold.level c y = 2)) ∧
+                (y ≡ b - 2 [MOD c] ∨ y ≡ b - 1 [MOD c] →
+                  FibonacciTailDistanceGraphs.Threshold.level c y ≤ 2 ∧
+                    (FibonacciTailDistanceGraphs.Threshold.level c y = 0 →
+                      FibonacciTailDistanceGraphs.Threshold.level c x = 0))
+'FibonacciTailDistanceGraphs.Threshold.end_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.Threshold.even_construction : ∀ (b d : ℕ),
+  b % 2 = 0 →
+    1 < d →
+      b.Coprime d →
+        ∃ C, ∀ (x y : ℕ), x < 2 * d - 2 → y < 2 * d - 2 → x % 2 ≠ y % 2 ∨ y = x + b ∨ y + b = x + 2 * d → C x ≠ C y
+'FibonacciTailDistanceGraphs.Threshold.even_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.Threshold.fib_parity : ∀ (n : ℕ), Nat.fib n % 2 = if n % 3 = 0 then 0 else 1
+'FibonacciTailDistanceGraphs.Threshold.fib_parity' depends on axioms: [propext, Quot.sound]
+FibonacciTailDistanceGraphs.Threshold.flip_mark : ∀ (a b c d z : Fin 4),
+  a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (a = z ∨ b = z ↔ ¬(c = z ∨ d = z))
+'FibonacciTailDistanceGraphs.Threshold.flip_mark' does not depend on any axioms
+@FibonacciTailDistanceGraphs.Threshold.impossible : ∀ {m s : ℕ},
+  4 ≤ m →
+    (s = if m % 3 = 1 then m + 1 else m) →
+      ∀ (C : ℕ → Fin 4),
+        (∀ (x y j : ℕ),
+            x < 2 * Nat.fib (s + 3) - 1 → y < 2 * Nat.fib (s + 3) - 1 → m ≤ j → y = x + Nat.fib j → C x ≠ C y) →
+          False
+'FibonacciTailDistanceGraphs.Threshold.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.level_step : ∀ {c x : ℕ},
+  x + c < 4 * c →
+    FibonacciTailDistanceGraphs.Threshold.level c (x + c) = FibonacciTailDistanceGraphs.Threshold.level c x + 1
+'FibonacciTailDistanceGraphs.Threshold.level_step' depends on axioms: [propext, Quot.sound]
+FibonacciTailDistanceGraphs.Threshold.obstruction : ∀ (b c : ℕ),
+  2 ≤ b →
+    b < c →
+      b.Coprime c →
+        c % 2 = 1 →
+          ∀ (C : ℕ → Fin 4),
+            (∀ (x y : ℕ),
+                x < 2 * (b + c) - 1 →
+                  y < 2 * (b + c) - 1 →
+                    y + b = x + c ∨ y = x + b ∨ y = x + c ∨ y = x + b + c ∨ y = x + b + 2 * c → C x ≠ C y) →
+              False
+'FibonacciTailDistanceGraphs.Threshold.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.paint_across : ∀ {c k i j u v : ℕ},
+  2 < k →
+    k + 2 < c →
+      c % 2 = 1 →
+        i < c →
+          j < c →
+            i + 1 = j ∨ i + 1 = j + c →
+              (i = 0 ∨ i = k → u ≤ 2 ∧ (u = 2 → v = 2)) →
+                (j = 0 ∨ j = k → v ≤ 2 ∧ (v = 0 → u = 0)) →
+                  FibonacciTailDistanceGraphs.Threshold.paint c k i u ≠
+                    FibonacciTailDistanceGraphs.Threshold.paint c k j v
+'FibonacciTailDistanceGraphs.Threshold.paint_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.paint_vertical : ∀ {c k i u : ℕ},
+  FibonacciTailDistanceGraphs.Threshold.paint c k i u ≠ FibonacciTailDistanceGraphs.Threshold.paint c k i (u + 1)
+'FibonacciTailDistanceGraphs.Threshold.paint_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.parameters : ∀ {m s b c : ℕ},
+  4 ≤ m →
+    (s = if m % 3 = 1 then m + 1 else m) →
+      b = Nat.fib (s + 1) →
+        c = Nat.fib (s + 2) → m ≤ s ∧ 5 ≤ b ∧ b + 4 ≤ c ∧ c + 3 ≤ 2 * b ∧ b.Coprime c ∧ c % 2 = 1 ∧ (b % 2 ≠ 0 → s = m)
+'FibonacciTailDistanceGraphs.Threshold.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.path_ends : ∀ {b n : ℕ},
+  0 < b →
+    b < n →
+      b.Coprime n →
+        n % 2 = 1 →
+          ∀ (Q : ℕ → Prop),
+            (∀ (x y : ℕ), 0 < x → x < n → 0 < y → y < n → x + b = y ∨ x + b = y + n → (Q x ↔ ¬Q y)) →
+              Q b → Q (n - b) → False
+'FibonacciTailDistanceGraphs.Threshold.path_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.path_parity : ∀ {b n x y : ℕ},
+  b.Coprime n →
+    ∀ {i j : ℕ},
+      i < n → 0 < y → y < n → b * i ≡ x [MOD n] → b * j ≡ y [MOD n] → j < n → x + b ≡ y [MOD n] → i % 2 ≠ j % 2
+'FibonacciTailDistanceGraphs.Threshold.path_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.required : ∀ {m s b c : ℕ},
+  m ≤ s →
+    b = Nat.fib (s + 1) →
+      c = Nat.fib (s + 2) →
+        ∀ {x y : ℕ},
+          y + b = x + c ∨ y = x + b ∨ y = x + c ∨ y = x + b + c ∨ y = x + b + 2 * c → ∃ j, m ≤ j ∧ y = x + Nat.fib j
+'FibonacciTailDistanceGraphs.Threshold.required' depends on axioms: [propext, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.separation : ∀ {b c k : ℕ},
+  5 ≤ b → b + 4 ≤ c → c + 3 ≤ 2 * b → k < c → b * k ≡ 1 [MOD c] → 2 < k ∧ k + 2 < c
+'FibonacciTailDistanceGraphs.Threshold.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.short_step : ∀ {b n x y : ℕ},
+  x < n → b < n → y < n → x + b ≡ y [MOD n] → x + b = y ∨ x + b = y + n
+'FibonacciTailDistanceGraphs.Threshold.short_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.Threshold.three_levels : ∀ {b c x : ℕ},
+  5 ≤ b →
+    b + 4 ≤ c →
+      x < 2 * (b + c) - 2 →
+        x ≡ b - 2 [MOD c] ∨ x ≡ b - 1 [MOD c] →
+          FibonacciTailDistanceGraphs.Threshold.level c x = 0 ∧ b - 2 ≤ x ∧ x ≤ b - 1 ∨
+            FibonacciTailDistanceGraphs.Threshold.level c x = 1 ∨
+              FibonacciTailDistanceGraphs.Threshold.level c x = 2 ∧ b - 2 + 2 * c ≤ x ∧ x ≤ b - 1 + 2 * c
+'FibonacciTailDistanceGraphs.Threshold.three_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FibonacciTailDistanceGraphs.restrict_four_coloring : ∀ {m N M : ℕ},
+  M ≤ N →
+    (∃ C, FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 N C) →
+      ∃ C, FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 M C
+'FibonacciTailDistanceGraphs.restrict_four_coloring' depends on axioms: [propext]
+FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven : ¬∃ c,
+    FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 37 c
+'FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FibonacciTailDistanceGraphs.five_colorable_two_on_twelve : ∃ c,
+  FibonacciTailDistanceGraphs.IsProperFiniteColoring 2 5 12 c
+'FibonacciTailDistanceGraphs.five_colorable_two_on_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]

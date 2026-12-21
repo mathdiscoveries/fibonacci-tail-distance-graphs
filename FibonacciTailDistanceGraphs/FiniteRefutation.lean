@@ -15,11 +15,12 @@ namespace FibonacciTailDistanceGraphs
 We define a minimal 2-constructor proof-tree checker `Refute5 N` (verified sound by
 structural induction with zero `native_decide`) and certify:
 1. `not_five_colorable_two_on_thirteen`: `{0, ..., 12}` with `D_2` is not 5-colorable;
-2. `not_five_colorable_three`: `{0, ..., 36}` with `D_3` is not 5-colorable, hence
+2. `not_five_colorable_three_on_thirty_seven` and `not_five_colorable_three`: `{0, ..., 36}` with `D_3` is not 5-colorable, hence
    `¬ FibTailColorable 3 5` (and `¬ FibTailColorable 2 5`);
 3. `five_colorable_three_on_thirty_six`: an explicit proper 5-coloring of `{0, ..., 35}`
    for `D_3`, proving that the 37-vertex interval threshold is sharp;
-4. `exact_six_colors_two_and_three`: `χ(G(ℤ, D_2)) = χ(G(ℤ, D_3)) = 6`.
+4. `five_colorable_two_on_twelve` gives an explicit coloring just below the 13-vertex cutoff.
+5. `exact_six_colors_two_and_three`: `χ(G(ℤ, D_2)) = χ(G(ℤ, D_3)) = 6`.
 -/
 
 /-- A 5-coloring refutation tree over vertices `Fin N`:
@@ -244,7 +245,7 @@ private theorem cert37_ok :
     checkRoot adjD3 [(14, 0), (17, 1), (19, 2), (22, 3)] cert37 = true := by
   decide
 
-private theorem not_five_colorable_three_on_thirty_seven :
+theorem not_five_colorable_three_on_thirty_seven :
     ¬ ∃ c : Fin 37 → Fin 5, IsProperFiniteColoring 3 5 37 c := by
   rintro ⟨c, hc⟩
   have hadj : ∀ u v : Fin 37, adjD3 u v = true → c u ≠ c v :=
@@ -339,5 +340,29 @@ theorem exact_six_colors_two_and_three :
     exact hc x y ⟨j, by omega, hjd⟩
   exact ⟨⟨⟨sixColoring, sixColoring_isProper 2 le_rfl⟩, hnot2⟩,
          ⟨⟨sixColoring, sixColoring_isProper 3 (by omega)⟩, not_five_colorable_three⟩⟩
+
+/-- The 12-vertex prefix just before the first obstruction for the full tail. -/
+theorem five_colorable_two_on_twelve :
+    ∃ c : Fin 12 → Fin 5, IsProperFiniteColoring 2 5 12 c := by
+  let C : Fin 12 → Fin 5 := fun u =>
+    match u.val with
+    | 0 => 0 | 1 => 1 | 2 => 2 | 3 => 3 | 4 => 4 | 5 => 1
+    | 6 => 0 | 7 => 3 | 8 => 4 | 9 => 2 | 10 => 0 | _ => 1
+  have finite : ∀ u v : Fin 12, ∀ i : Fin 7, 2 ≤ i.val →
+      (Nat.fib i.val : ℤ) = |(u : ℤ) - (v : ℤ)| → C u ≠ C v := by
+    unfold C
+    decide
+  refine ⟨C, ?_⟩
+  rintro u v ⟨i, hi, hd⟩
+  have hi7 : i < 7 := by
+    by_contra! h
+    have h13 := Nat.fib_mono h
+    rw [show Nat.fib 7 = 13 by decide] at h13
+    rcases le_total (u : ℤ) (v : ℤ) with hle | hle
+    · rw [abs_of_nonpos (by omega)] at hd
+      omega
+    · rw [abs_of_nonneg (by omega)] at hd
+      omega
+  exact finite u v ⟨i, hi7⟩ hi hd
 
 end FibonacciTailDistanceGraphs

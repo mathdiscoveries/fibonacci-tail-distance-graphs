@@ -1,15 +1,60 @@
 {
   "inputs_sha256": {
-    "Challenge.lean": "fd8913f55c81d0a4189fe6dfbf980438c5e89715566aa46c13f3168f62d4fae7",
+    "Challenge.lean": "21bcb6a9ca816d6f12b66773019263b84fefe2befe34d68929ce68a386841242",
     "lake-manifest.json": "dd76f27f725b33de03ee0f46efc61d945e94e628977104c3e61991231ce30dab",
     "lakefile.toml": "a6b3b4e9d8ca1cd45e17feea8418b3de6d5e120a1b1f9aae621141790dddda8e",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
   },
   "kind": "fidelity-packet-record",
   "open_problems": [],
-  "packet_file_sha256": "a9736093b6ad45d332cfab641acd9faf0d3988845cbadff77c295aeb1c680e5c",
+  "packet_file_sha256": "a94c285b7378f3cbc81a1b6364135b96c8329c8faf1d513b6cfcadd1a3ce3ec0",
   "rec": {
     "footguns": [
+      {
+        "declaration": "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "kind": "modulo_operator"
+      },
+      {
+        "declaration": "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
       {
         "declaration": "FibonacciTailDistanceGraphs.phi",
         "details": [
@@ -45,11 +90,16 @@
       "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four": "∃ (m : ℕ) (_ : 4 ≤ m), True",
       "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "True",
       "FibonacciTailDistanceGraphs.fib_mul_phi_eq": "∃ (j : ℕ), True",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "∃ (m : ℕ) (N : ℕ) (_ : 4 ≤ m), True",
       "FibonacciTailDistanceGraphs.fiveColoring_isProper": "∃ (m : ℕ) (_ : 4 ≤ m) (x : ℤ) (y : ℤ) (_ : FibonacciTailDistanceGraphs.InFibTail m |x - y|), True",
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "True",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "True",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "∃ (m : ℕ) (_ : 4 ≤ m), True",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "True",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "True",
       "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen": "True",
       "FibonacciTailDistanceGraphs.not_four_colorable": "∃ (m : ℕ) (_ : 1 ≤ m), True",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "∃ (m : ℕ) (_ : 4 ≤ m), True",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "∃ (m : ℕ) (_ : 2 ≤ m) (x : ℤ) (y : ℤ) (_ : FibonacciTailDistanceGraphs.InFibTail m |x - y|), True"
     },
     "spec_module": "Challenge",
@@ -57,11 +107,16 @@
       "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four": "49fbad66c420e730280e67fa19a44f7f7d59ed8f618ca88f1904911df023c7c5",
       "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "d5f35c3ca5833ea8d9651d27f13a1f620ce9f2d37de1eda66e6f3c67faf0b663",
       "FibonacciTailDistanceGraphs.fib_mul_phi_eq": "9f494cf04c64e02c8785fcce2df0427c31de0f5271429a264ff1086eafaeb93c",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "4c64e53000a8daa0974e24b7fe7b7a32de85164f122983c8a079cf46905c113e",
       "FibonacciTailDistanceGraphs.fiveColoring_isProper": "43e8da79a1ae491485cadd3443f173ff31b24e63856710262429f0753c482f40",
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "b55d10a2f8ee23890a21d8f57986d6d4c0687e5a657898be3de780a1e416128d",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "53abc68f0b871fd54dc23840d5d6b08c0983bdacdb7e2fe7f45578819dab5ada",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "444236599abfe9c6ca408781768c08896f2d1e59ff2a6e866b3686606a01ba4d",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "d616da988d0c0b210d8ec79a0472764b181bda006adf950b42ee627479503386",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "421a4b9c88a897b7d72157b2991544fd1ffa5b81d75e5a9bde6ab4db454e670b",
       "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen": "598c9158ed97e4bd6e14f2dbb12e7027b20f590d44265ab7b43395611d8f5f05",
       "FibonacciTailDistanceGraphs.not_four_colorable": "d1a2cb88b00de834326e70ca69bbde5615e7750f3484fdda4588b26bcc87a924",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "87e54d7b4c5dc72b4b23ae170d4cf5b8b4fc4fb169a42d6e800267a923d727bc",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "17aa7101ed21c1aaa567f8d5d7feddd8b86964cc909a5bd75062dd004406c1ca"
     },
     "status": "PASS"

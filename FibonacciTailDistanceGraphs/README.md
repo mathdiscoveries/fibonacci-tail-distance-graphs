@@ -18,12 +18,14 @@ exact chromatic numbers of the Fibonacci tail distance graphs `G(ℤ, D_m)` (`D_
    `checkRoot_sound` by pure structural induction (zero `native_decide`), certifies non-5-colorability
    on `{0, ..., 12}` (`D_2`) and `{0, ..., 36}` (`D_3`), exhibits `witnessColoring36` for sharpness
    on `{0, ..., 35}`, and concludes `exact_six_colors_two_and_three`.
-5. **`Sanity.lean` and `Verify.lean`**: 20 affirmative/negative definition tests + 4 canonical
+5. **`Sanity.lean` and `Verify.lean`**: 20 affirmative/negative definition tests + 7 canonical
    hypothesis-satisfiability witnesses (`Sanity.lean`), and kernel `#print axioms` audit over
-   12 explicitly listed declarations (`Verify.lean`).
+   43 explicitly listed declarations (`Verify.lean`).
+
+6. **FiniteThreshold.lean** combines the obstruction in Obstruction.lean and the two cases of the construction, then restricts by the order embedding of initial intervals. StepCycle.lean treats punctured cycles. ColumnGeometry.lean and ColumnColoring.lean use explicit colors for the exceptional columns and their two intervening runs. TailArithmetic.lean connects these arguments to the Fibonacci distances.
 
 ## Trust Boundary
 
-All 9 compared theorems (6 core + 3 auxiliary) are proved unconditionally in pure-kernel Lean 4
+All 14 compared theorems (9 core + 5 auxiliary) are proved unconditionally in pure-kernel Lean 4
 with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero external hypotheses, and
 Lean's standard three axioms (`propext`, `Classical.choice`, `Quot.sound`) only.

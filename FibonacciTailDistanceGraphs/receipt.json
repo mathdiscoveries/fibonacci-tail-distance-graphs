@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "FibonacciTailDistanceGraphs/Verify.lean",
-  "print_axioms_statements": 12,
+  "print_axioms_statements": 43,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -35,6 +35,90 @@
       "details": [],
       "sources": [
         "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 180,
+      "kind": "nat_truncating_sub",
+      "declaration": "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+      "snippet": "N < 2 * Nat.fib (s + 3) - 1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 172,
+      "kind": "nat_truncating_sub",
+      "declaration": "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+      "snippet": "∃ C : Fin (2 * Nat.fib (s + 3) - 2) → Fin 4,",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 165,
+      "kind": "nat_truncating_sub",
+      "declaration": "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+      "snippet": "¬ ∃ C : Fin (2 * Nat.fib (s + 3) - 1) → Fin 4,",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
       ]
     },
     {
@@ -104,11 +188,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 9,
-    "exact_lean_claims": 9,
+    "total_claims": 14,
+    "exact_lean_claims": 14,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 9,
+      "exact": 14,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
@@ -118,32 +202,102 @@
   "target": "FibonacciTailDistanceGraphs",
   "spec_file": "Challenge.lean",
   "sanity_file": "FibonacciTailDistanceGraphs/Sanity.lean",
-  "source_files": 7,
-  "sources_sha256": "af331e1de34807c01c7a8dc7ba7246aaf677157952dc45072984985043842423",
+  "source_files": 13,
+  "sources_sha256": "dbf791c05ddae85ccc925073604afec478267c7611b8ece6f85516c947802bdb",
   "per_file_sha256": {
-    "FibonacciTailDistanceGraphs.lean": "b5ad29f13dbd7eb00386253c2deaa4c5928f40b6ca6e3da233d23c84bc74e819",
+    "FibonacciTailDistanceGraphs.lean": "8d0ea6d033dfedd113d9bff41d8327b740f730fc184ae15c99c401039805438a",
+    "FibonacciTailDistanceGraphs/ColumnColoring.lean": "0666a6e082387abdaee89fdfbf25b65f3b631fd866340df000087f91c34c1b52",
+    "FibonacciTailDistanceGraphs/ColumnGeometry.lean": "e951bfb64e95a4fc4868027f508693c859e66695385a17110ba1d9a2711ff840",
     "FibonacciTailDistanceGraphs/Defs.lean": "f684278729066585b9e467379882877f343594e2bf9afff281477e8f6dc62af2",
-    "FibonacciTailDistanceGraphs/FiniteRefutation.lean": "b9d96e161219f92969279b1472c58be8cbf6d5088785b0c8e17ac33bdbe34422",
+    "FibonacciTailDistanceGraphs/FiniteRefutation.lean": "3c8ab023fa161ed0642ee32fd3afebd47f8306b07b6a49341be31bd6ad73ae75",
+    "FibonacciTailDistanceGraphs/FiniteThreshold.lean": "241ffce134930b058efba128e867fd7cb354ed9e98c11fd835aabed09342c16b",
     "FibonacciTailDistanceGraphs/LowerBoundFour.lean": "1749dacdaf44ef965e22f888022a91bc17b4569146602a662f6b9631db613cc0",
-    "FibonacciTailDistanceGraphs/Sanity.lean": "85294a7feb6c384771ba795384ddf3917e6c825b6e0e83a411b489a703e3290a",
+    "FibonacciTailDistanceGraphs/Obstruction.lean": "e326f383576f5ec365b589791c3856b1a9fec002d3b09b2f549484b8763cc697",
+    "FibonacciTailDistanceGraphs/Sanity.lean": "037830f2e22d11e42c63425539f6f62616c26260845e65552f9350835dbd3995",
+    "FibonacciTailDistanceGraphs/StepCycle.lean": "caf96b349273fd02d268ce647615937a3db1d3f13e2f806001fe3fb4bedfce5b",
+    "FibonacciTailDistanceGraphs/TailArithmetic.lean": "559df1851a2a6332c4034494e5f98239e424bfab933e76335adbc0b29a25ca53",
     "FibonacciTailDistanceGraphs/UpperBoundTables.lean": "8e09a5218db5d804c3f9ea92f3ca0b6d3d7c4f5f7440f4a6b1a9f78d8ea19efb",
-    "FibonacciTailDistanceGraphs/Verify.lean": "5615ae7ddf1ee4d743ea695a5f56892dce9dc28e6b4f9ca5e505b54e65dc7910"
+    "FibonacciTailDistanceGraphs/Verify.lean": "c169f3b414fb806ad7581d989c0685a1c863cc4e007c6ec1f053ee0225a4f149"
   },
   "inputs_sha256": {
-    "FibonacciTailDistanceGraphs/Verify.lean": "5615ae7ddf1ee4d743ea695a5f56892dce9dc28e6b4f9ca5e505b54e65dc7910",
-    "FibonacciTailDistanceGraphs.lean": "b5ad29f13dbd7eb00386253c2deaa4c5928f40b6ca6e3da233d23c84bc74e819",
+    "FibonacciTailDistanceGraphs/Verify.lean": "c169f3b414fb806ad7581d989c0685a1c863cc4e007c6ec1f053ee0225a4f149",
+    "FibonacciTailDistanceGraphs.lean": "8d0ea6d033dfedd113d9bff41d8327b740f730fc184ae15c99c401039805438a",
+    "FibonacciTailDistanceGraphs/ColumnColoring.lean": "0666a6e082387abdaee89fdfbf25b65f3b631fd866340df000087f91c34c1b52",
+    "FibonacciTailDistanceGraphs/ColumnGeometry.lean": "e951bfb64e95a4fc4868027f508693c859e66695385a17110ba1d9a2711ff840",
     "FibonacciTailDistanceGraphs/Defs.lean": "f684278729066585b9e467379882877f343594e2bf9afff281477e8f6dc62af2",
-    "FibonacciTailDistanceGraphs/FiniteRefutation.lean": "b9d96e161219f92969279b1472c58be8cbf6d5088785b0c8e17ac33bdbe34422",
+    "FibonacciTailDistanceGraphs/FiniteRefutation.lean": "3c8ab023fa161ed0642ee32fd3afebd47f8306b07b6a49341be31bd6ad73ae75",
+    "FibonacciTailDistanceGraphs/FiniteThreshold.lean": "241ffce134930b058efba128e867fd7cb354ed9e98c11fd835aabed09342c16b",
     "FibonacciTailDistanceGraphs/LowerBoundFour.lean": "1749dacdaf44ef965e22f888022a91bc17b4569146602a662f6b9631db613cc0",
+    "FibonacciTailDistanceGraphs/Obstruction.lean": "e326f383576f5ec365b589791c3856b1a9fec002d3b09b2f549484b8763cc697",
+    "FibonacciTailDistanceGraphs/StepCycle.lean": "caf96b349273fd02d268ce647615937a3db1d3f13e2f806001fe3fb4bedfce5b",
+    "FibonacciTailDistanceGraphs/TailArithmetic.lean": "559df1851a2a6332c4034494e5f98239e424bfab933e76335adbc0b29a25ca53",
     "FibonacciTailDistanceGraphs/UpperBoundTables.lean": "8e09a5218db5d804c3f9ea92f3ca0b6d3d7c4f5f7440f4a6b1a9f78d8ea19efb",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "dd76f27f725b33de03ee0f46efc61d945e94e628977104c3e61991231ce30dab"
   },
   "per_file_code_signatures": {
     "FibonacciTailDistanceGraphs.lean": {
-      "code_sha256": "8370b83c0456722c30827fd92585d1abedef29aff44dbc5e11d358788aa8a70e",
-      "code_lines": 5,
+      "code_sha256": "46615a3c1f18d15ff93212dfbc3022656f90a549a33eae10b09a1921ae65e55e",
+      "code_lines": 6,
       "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibonacciTailDistanceGraphs/ColumnColoring.lean": {
+      "code_sha256": "4527067073c92ef046b31e433dd88e54192764608e8c7fcf75921815f8a9d8c7",
+      "code_lines": 74,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibonacciTailDistanceGraphs/ColumnGeometry.lean": {
+      "code_sha256": "e7470e0b2e2e6c36c061eaaf87047a2ff26124c2bf1293e97194c266f0e8362d",
+      "code_lines": 125,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ]
+      ],
       "has_guard_msgs": false,
       "unclosed_comment": false,
       "unclosed_string": false
@@ -208,8 +362,8 @@
       "unclosed_string": false
     },
     "FibonacciTailDistanceGraphs/FiniteRefutation.lean": {
-      "code_sha256": "0401b2eb6211da6e219f317008bc0fcd533e918bbb6554b9ae2bcdae24e4693c",
-      "code_lines": 289,
+      "code_sha256": "f0e71c81c1c8df8a515ebe4ad69411586eac129021f7b7abc5559ae3a6da2444",
+      "code_lines": 311,
       "doc_slots": [
         [
           7,
@@ -240,6 +394,40 @@
           228,
           false,
           "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibonacciTailDistanceGraphs/FiniteThreshold.lean": {
+      "code_sha256": "59af6b71de25c3cde28780edcdd05a28019943187122c1b3dd1422e2ae57baa0",
+      "code_lines": 55,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
         ]
       ],
       "has_guard_msgs": false,
@@ -260,9 +448,33 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
+    "FibonacciTailDistanceGraphs/Obstruction.lean": {
+      "code_sha256": "79575e508368f8501ef37d5fcd059f2557015efa528b18e8efae054f574aa5a6",
+      "code_lines": 80,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
     "FibonacciTailDistanceGraphs/Sanity.lean": {
-      "code_sha256": "2a715e03682a08d62e31fc79184c70739833c1ce84a79aee8ad67f2efe474c40",
-      "code_lines": 82,
+      "code_sha256": "ae668667f61eb0812139f2137c34c276b83cb528fcbf8040bacf1404259a12db",
+      "code_lines": 115,
       "doc_slots": [
         [
           6,
@@ -278,6 +490,64 @@
           69,
           false,
           "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibonacciTailDistanceGraphs/StepCycle.lean": {
+      "code_sha256": "11cc7f15b7af4c02b60730a4f11493e61d355de3d7e53579d6715f98b434f368",
+      "code_lines": 66,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FibonacciTailDistanceGraphs/TailArithmetic.lean": {
+      "code_sha256": "b5d304631aec36f2f970a4ec259d75092babea605aff15859b8e3ed19be8a339",
+      "code_lines": 112,
+      "doc_slots": [
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
         ]
       ],
       "has_guard_msgs": false,
@@ -299,8 +569,8 @@
       "unclosed_string": false
     },
     "FibonacciTailDistanceGraphs/Verify.lean": {
-      "code_sha256": "c3f220036fa6c20e3044ab99d0d4f39014b90065cfdb8c751138cd1bfdae17e4",
-      "code_lines": 26,
+      "code_sha256": "89bed10d52e25367f5bf0098377f87a74dc02cc2b8ce3b0d8015cbd485f841c0",
+      "code_lines": 88,
       "doc_slots": [
         [
           2,
@@ -328,6 +598,7 @@
     "spec_file": "Challenge.lean",
     "theorems": [
       "FibonacciTailDistanceGraphs.Sanity.sixColoring_neg",
+      "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable_at_threshold",
       "FibonacciTailDistanceGraphs.Sanity.isProperFiniteColoring_pos",
       "FibonacciTailDistanceGraphs.Sanity.nonvac_sixColoring_isProper",
       "FibonacciTailDistanceGraphs.Sanity.psi_pos",
@@ -336,7 +607,9 @@
       "FibonacciTailDistanceGraphs.Sanity.tableFive_neg",
       "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable",
       "FibonacciTailDistanceGraphs.Sanity.tableFive_pos",
+      "FibonacciTailDistanceGraphs.Sanity.endpoints_6",
       "FibonacciTailDistanceGraphs.Sanity.phi_neg",
+      "FibonacciTailDistanceGraphs.Sanity.empty_interval",
       "FibonacciTailDistanceGraphs.Sanity.fiveColoring_pos",
       "FibonacciTailDistanceGraphs.Sanity.isProperFibTailColoring_neg",
       "FibonacciTailDistanceGraphs.Sanity.nonvac_fiveColoring_isProper",
@@ -344,24 +617,31 @@
       "FibonacciTailDistanceGraphs.Sanity.phi_pos",
       "FibonacciTailDistanceGraphs.Sanity.fibTailColorable_neg",
       "FibonacciTailDistanceGraphs.Sanity.tableSix_neg",
+      "FibonacciTailDistanceGraphs.Sanity.nonvac_finite_four_colorable_iff",
       "FibonacciTailDistanceGraphs.Sanity.fiveColoring_neg",
       "FibonacciTailDistanceGraphs.Sanity.tableSix_pos",
+      "FibonacciTailDistanceGraphs.Sanity.endpoints_4",
       "FibonacciTailDistanceGraphs.Sanity.isProperFibTailColoring_pos",
+      "FibonacciTailDistanceGraphs.Sanity.shifted_distance",
       "FibonacciTailDistanceGraphs.Sanity.isProperFiniteColoring_neg",
       "FibonacciTailDistanceGraphs.Sanity.psi_neg",
       "FibonacciTailDistanceGraphs.Sanity.nonvac_exact_five_colors_of_ge_four",
-      "FibonacciTailDistanceGraphs.Sanity.fibTailColorable_pos"
+      "FibonacciTailDistanceGraphs.Sanity.fibTailColorable_pos",
+      "FibonacciTailDistanceGraphs.Sanity.nonvac_four_colorable_below_threshold",
+      "FibonacciTailDistanceGraphs.Sanity.endpoints_5"
     ],
-    "nonvacuous_witnesses": 4,
-    "positive_tests": 10,
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 15,
     "negative_tests": 10,
     "errors": []
   },
-  "declarations_verified": 12,
-  "axioms_stdout_sha256": "ddc188ffe70b583bc22ea5b7f30fb7b11d781c9ae8f09a555cc764c4ea8ad219",
+  "declarations_verified": 43,
+  "axioms_stdout_sha256": "fe42344a2d4f50867f32e31ebca7af5280160a3e7f9f12227411d3995855e7df",
+  "axioms_out": "FibonacciTailDistanceGraphs/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
+      "FibonacciTailDistanceGraphs.Threshold.flip_mark": "∀ (a b c d z : Fin 4),   Ne a b → Ne a c → Ne a d → Ne b c → Ne b d → Ne c d → Iff (Or (Eq a z) (Eq b z)) (Not (Or (Eq c z) (Eq d z)))",
       "FibonacciTailDistanceGraphs.four_coloring_period_two_fib": "∀ (m : Nat) (c : Int → Fin 4),   instLENat.le 1 m →     FibonacciTailDistanceGraphs.IsProperFibTailColoring m 4 c →       ∀ (n : Int), Eq (c (instHAdd.hAdd n (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd m 2)).cast))) (c n)",
       "FibonacciTailDistanceGraphs.not_four_colorable": "∀ (m : Nat), instLENat.le 1 m → Not (FibonacciTailDistanceGraphs.FibTailColorable m 4)",
       "FibonacciTailDistanceGraphs.fib_mul_phi_eq": "∀ (j : Nat),   Eq (instHMul.hMul (Nat.fib j).cast FibonacciTailDistanceGraphs.phi)     (instHSub.hSub (Nat.fib (instHAdd.hAdd j 1)).cast (instHPow.hPow FibonacciTailDistanceGraphs.psi j))",
@@ -373,14 +653,49 @@
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "Exists fun c => FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 36 c",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "Not (FibonacciTailDistanceGraphs.FibTailColorable 3 5)",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "∀ (m : Nat),   instLENat.le 2 m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 6 FibonacciTailDistanceGraphs.sixColoring",
-      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "And (And (FibonacciTailDistanceGraphs.FibTailColorable 2 6) (Not (FibonacciTailDistanceGraphs.FibTailColorable 2 5)))   (And (FibonacciTailDistanceGraphs.FibTailColorable 3 6) (Not (FibonacciTailDistanceGraphs.FibTailColorable 3 5)))"
+      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "And (And (FibonacciTailDistanceGraphs.FibTailColorable 2 6) (Not (FibonacciTailDistanceGraphs.FibTailColorable 2 5)))   (And (FibonacciTailDistanceGraphs.FibTailColorable 3 6) (Not (FibonacciTailDistanceGraphs.FibTailColorable 3 5)))",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "∀ (m : Nat),   instLENat.le 4 m →     have s := ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m;     Not       (Exists fun C =>         FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4           (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 1) C)",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "∀ (m : Nat),   instLENat.le 4 m →     have s := ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m;     Exists fun C =>       FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4         (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 2) C",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "∀ (m N : Nat),   instLENat.le 4 m →     have s := ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m;     Iff (Exists fun C => FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 N C)       (instLTNat.lt N (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 1))",
+      "FibonacciTailDistanceGraphs.Threshold.Across.residue": "∀ {b c x y : Nat}, FibonacciTailDistanceGraphs.Threshold.Across b c x y → c.ModEq (instHAdd.hAdd x b) y",
+      "FibonacciTailDistanceGraphs.Threshold.bits_eq": "∀ {i j u v : Nat},   Eq (FibonacciTailDistanceGraphs.Threshold.bits i j) (FibonacciTailDistanceGraphs.Threshold.bits u v) →     And (Eq (instHMod.hMod i 2) (instHMod.hMod u 2)) (Eq (instHMod.hMod j 2) (instHMod.hMod v 2))",
+      "FibonacciTailDistanceGraphs.Threshold.classify": "∀ {m s b c : Nat},   Eq s (ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m) →     Eq b (Nat.fib (instHAdd.hAdd s 1)) →       Eq c (Nat.fib (instHAdd.hAdd s 2)) →         ∀ {x y j : Nat},           instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 2) →             instLENat.le m j →               Eq y (instHAdd.hAdd x (Nat.fib j)) →                 Or (And (Ne s m) (Eq (instHAdd.hAdd y c) (instHAdd.hAdd x (instHMul.hMul 2 b))))                   (Or (Eq (instHAdd.hAdd y b) (instHAdd.hAdd x c))                     (Or (Eq y (instHAdd.hAdd x b))                       (Or (Eq y (instHAdd.hAdd x c))                         (Or (Eq y (instHAdd.hAdd (instHAdd.hAdd x b) c))                           (Eq y (instHAdd.hAdd (instHAdd.hAdd x b) (instHMul.hMul 2 c)))))))",
+      "FibonacciTailDistanceGraphs.Threshold.column_construction": "∀ (b c : Nat),   instLENat.le 5 b →     instLENat.le (instHAdd.hAdd b 4) c →       instLENat.le (instHAdd.hAdd c 3) (instHMul.hMul 2 b) →         b.Coprime c →           Eq (instHMod.hMod c 2) 1 →             Exists fun C =>               ∀ (x y : Nat),                 instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 2) →                   instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 2) →                     Or (Eq y (instHAdd.hAdd x c))                         (Or (FibonacciTailDistanceGraphs.Threshold.Across b c x y)                           (FibonacciTailDistanceGraphs.Threshold.Across b c y x)) →                       Ne (C x) (C y)",
+      "FibonacciTailDistanceGraphs.Threshold.column_order": "∀ {b c : Nat},   instLENat.le 5 b →     instLENat.le (instHAdd.hAdd b 4) c →       instLENat.le (instHAdd.hAdd c 3) (instHMul.hMul 2 b) →         b.Coprime c →           Exists fun k =>             Exists fun I =>               And (instLTNat.lt 2 k)                 (And (instLTNat.lt (instHAdd.hAdd k 2) c)                   (And (∀ (x : Nat), instLTNat.lt (I x) c)                     (And (∀ (x : Nat), Eq (I (instHAdd.hAdd x c)) (I x))                       (And                         (∀ (x y : Nat),                           c.ModEq (instHAdd.hAdd x b) y →                             Or (Eq (instHAdd.hAdd (I x) 1) (I y)) (Eq (instHAdd.hAdd (I x) 1) (instHAdd.hAdd (I y) c)))                         (∀ (x : Nat),                           Or (Eq (I x) 0) (Eq (I x) k) →                             Or (c.ModEq x (instHSub.hSub b 2)) (c.ModEq x (instHSub.hSub b 1)))))))",
+      "FibonacciTailDistanceGraphs.Threshold.construct": "∀ {m s : Nat},   instLENat.le 4 m →     Eq s (ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m) →       Exists fun C =>         ∀ (x y j : Nat),           instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 2) →             instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 2) →               instLENat.le m j → Eq y (instHAdd.hAdd x (Nat.fib j)) → Ne (C x) (C y)",
+      "FibonacciTailDistanceGraphs.Threshold.coord_pos": "∀ {b n x : Nat}, instLTNat.lt 0 x → instLTNat.lt x n → ∀ {i : Nat}, n.ModEq (instHMul.hMul b i) x → instLTNat.lt 0 i",
+      "FibonacciTailDistanceGraphs.Threshold.coord_step": "∀ {b n x y : Nat},   b.Coprime n →     ∀ {i j : Nat},       n.ModEq (instHMul.hMul b i) x →         n.ModEq (instHMul.hMul b j) y → n.ModEq (instHAdd.hAdd x b) y → n.ModEq (instHAdd.hAdd i 1) j",
+      "FibonacciTailDistanceGraphs.Threshold.coordinates": "∀ {b n : Nat},   b.Coprime n →     instLTNat.lt 0 n → Exists fun I => ∀ (x : Nat), And (instLTNat.lt (I x) n) (n.ModEq (instHMul.hMul b (I x)) x)",
+      "FibonacciTailDistanceGraphs.Threshold.end_levels": "∀ {b c x y : Nat},   instLENat.le 5 b →     instLENat.le (instHAdd.hAdd b 4) c →       instLENat.le (instHAdd.hAdd c 3) (instHMul.hMul 2 b) →         instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 2) →           instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 2) →             FibonacciTailDistanceGraphs.Threshold.Across b c x y →               And                 (Or (c.ModEq x (instHSub.hSub b 2)) (c.ModEq x (instHSub.hSub b 1)) →                   And (instLENat.le (FibonacciTailDistanceGraphs.Threshold.level c x) 2)                     (Eq (FibonacciTailDistanceGraphs.Threshold.level c x) 2 →                       Eq (FibonacciTailDistanceGraphs.Threshold.level c y) 2))                 (Or (c.ModEq y (instHSub.hSub b 2)) (c.ModEq y (instHSub.hSub b 1)) →                   And (instLENat.le (FibonacciTailDistanceGraphs.Threshold.level c y) 2)                     (Eq (FibonacciTailDistanceGraphs.Threshold.level c y) 0 →                       Eq (FibonacciTailDistanceGraphs.Threshold.level c x) 0))",
+      "FibonacciTailDistanceGraphs.Threshold.even_construction": "∀ (b d : Nat),   Eq (instHMod.hMod b 2) 0 →     instLTNat.lt 1 d →       b.Coprime d →         Exists fun C =>           ∀ (x y : Nat),             instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 d) 2) →               instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 d) 2) →                 Or (Ne (instHMod.hMod x 2) (instHMod.hMod y 2))                     (Or (Eq y (instHAdd.hAdd x b)) (Eq (instHAdd.hAdd y b) (instHAdd.hAdd x (instHMul.hMul 2 d)))) →                   Ne (C x) (C y)",
+      "FibonacciTailDistanceGraphs.Threshold.fib_parity": "∀ (n : Nat), Eq (instHMod.hMod (Nat.fib n) 2) (ite (Eq (instHMod.hMod n 3) 0) 0 1)",
+      "FibonacciTailDistanceGraphs.Threshold.impossible": "∀ {m s : Nat},   instLENat.le 4 m →     Eq s (ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m) →       ∀ (C : Nat → Fin 4),         (∀ (x y j : Nat),             instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 1) →               instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 (Nat.fib (instHAdd.hAdd s 3))) 1) →                 instLENat.le m j → Eq y (instHAdd.hAdd x (Nat.fib j)) → Ne (C x) (C y)) →           False",
+      "FibonacciTailDistanceGraphs.Threshold.level_step": "∀ {c x : Nat},   instLTNat.lt (instHAdd.hAdd x c) (instHMul.hMul 4 c) →     Eq (FibonacciTailDistanceGraphs.Threshold.level c (instHAdd.hAdd x c))       (instHAdd.hAdd (FibonacciTailDistanceGraphs.Threshold.level c x) 1)",
+      "FibonacciTailDistanceGraphs.Threshold.obstruction": "∀ (b c : Nat),   instLENat.le 2 b →     instLTNat.lt b c →       b.Coprime c →         Eq (instHMod.hMod c 2) 1 →           ∀ (C : Nat → Fin 4),             (∀ (x y : Nat),                 instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 1) →                   instLTNat.lt y (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 1) →                     Or (Eq (instHAdd.hAdd y b) (instHAdd.hAdd x c))                         (Or (Eq y (instHAdd.hAdd x b))                           (Or (Eq y (instHAdd.hAdd x c))                             (Or (Eq y (instHAdd.hAdd (instHAdd.hAdd x b) c))                               (Eq y (instHAdd.hAdd (instHAdd.hAdd x b) (instHMul.hMul 2 c)))))) →                       Ne (C x) (C y)) →               False",
+      "FibonacciTailDistanceGraphs.Threshold.paint_across": "∀ {c k i j u v : Nat},   instLTNat.lt 2 k →     instLTNat.lt (instHAdd.hAdd k 2) c →       Eq (instHMod.hMod c 2) 1 →         instLTNat.lt i c →           instLTNat.lt j c →             Or (Eq (instHAdd.hAdd i 1) j) (Eq (instHAdd.hAdd i 1) (instHAdd.hAdd j c)) →               (Or (Eq i 0) (Eq i k) → And (instLENat.le u 2) (Eq u 2 → Eq v 2)) →                 (Or (Eq j 0) (Eq j k) → And (instLENat.le v 2) (Eq v 0 → Eq u 0)) →                   Ne (FibonacciTailDistanceGraphs.Threshold.paint c k i u)                     (FibonacciTailDistanceGraphs.Threshold.paint c k j v)",
+      "FibonacciTailDistanceGraphs.Threshold.paint_vertical": "∀ {c k i u : Nat},   Ne (FibonacciTailDistanceGraphs.Threshold.paint c k i u)     (FibonacciTailDistanceGraphs.Threshold.paint c k i (instHAdd.hAdd u 1))",
+      "FibonacciTailDistanceGraphs.Threshold.parameters": "∀ {m s b c : Nat},   instLENat.le 4 m →     Eq s (ite (Eq (instHMod.hMod m 3) 1) (instHAdd.hAdd m 1) m) →       Eq b (Nat.fib (instHAdd.hAdd s 1)) →         Eq c (Nat.fib (instHAdd.hAdd s 2)) →           And (instLENat.le m s)             (And (instLENat.le 5 b)               (And (instLENat.le (instHAdd.hAdd b 4) c)                 (And (instLENat.le (instHAdd.hAdd c 3) (instHMul.hMul 2 b))                   (And (b.Coprime c) (And (Eq (instHMod.hMod c 2) 1) (Ne (instHMod.hMod b 2) 0 → Eq s m))))))",
+      "FibonacciTailDistanceGraphs.Threshold.path_ends": "∀ {b n : Nat},   instLTNat.lt 0 b →     instLTNat.lt b n →       b.Coprime n →         Eq (instHMod.hMod n 2) 1 →           ∀ (Q : Nat → Prop),             (∀ (x y : Nat),                 instLTNat.lt 0 x →                   instLTNat.lt x n →                     instLTNat.lt 0 y →                       instLTNat.lt y n →                         Or (Eq (instHAdd.hAdd x b) y) (Eq (instHAdd.hAdd x b) (instHAdd.hAdd y n)) →                           Iff (Q x) (Not (Q y))) →               Q b → Q (instHSub.hSub n b) → False",
+      "FibonacciTailDistanceGraphs.Threshold.path_parity": "∀ {b n x y : Nat},   b.Coprime n →     ∀ {i j : Nat},       instLTNat.lt i n →         instLTNat.lt 0 y →           instLTNat.lt y n →             n.ModEq (instHMul.hMul b i) x →               n.ModEq (instHMul.hMul b j) y →                 instLTNat.lt j n → n.ModEq (instHAdd.hAdd x b) y → Ne (instHMod.hMod i 2) (instHMod.hMod j 2)",
+      "FibonacciTailDistanceGraphs.Threshold.required": "∀ {m s b c : Nat},   instLENat.le m s →     Eq b (Nat.fib (instHAdd.hAdd s 1)) →       Eq c (Nat.fib (instHAdd.hAdd s 2)) →         ∀ {x y : Nat},           Or (Eq (instHAdd.hAdd y b) (instHAdd.hAdd x c))               (Or (Eq y (instHAdd.hAdd x b))                 (Or (Eq y (instHAdd.hAdd x c))                   (Or (Eq y (instHAdd.hAdd (instHAdd.hAdd x b) c))                     (Eq y (instHAdd.hAdd (instHAdd.hAdd x b) (instHMul.hMul 2 c)))))) →             Exists fun j => And (instLENat.le m j) (Eq y (instHAdd.hAdd x (Nat.fib j)))",
+      "FibonacciTailDistanceGraphs.Threshold.separation": "∀ {b c k : Nat},   instLENat.le 5 b →     instLENat.le (instHAdd.hAdd b 4) c →       instLENat.le (instHAdd.hAdd c 3) (instHMul.hMul 2 b) →         instLTNat.lt k c → c.ModEq (instHMul.hMul b k) 1 → And (instLTNat.lt 2 k) (instLTNat.lt (instHAdd.hAdd k 2) c)",
+      "FibonacciTailDistanceGraphs.Threshold.short_step": "∀ {b n x y : Nat},   instLTNat.lt x n →     instLTNat.lt b n →       instLTNat.lt y n →         n.ModEq (instHAdd.hAdd x b) y → Or (Eq (instHAdd.hAdd x b) y) (Eq (instHAdd.hAdd x b) (instHAdd.hAdd y n))",
+      "FibonacciTailDistanceGraphs.Threshold.three_levels": "∀ {b c x : Nat},   instLENat.le 5 b →     instLENat.le (instHAdd.hAdd b 4) c →       instLTNat.lt x (instHSub.hSub (instHMul.hMul 2 (instHAdd.hAdd b c)) 2) →         Or (c.ModEq x (instHSub.hSub b 2)) (c.ModEq x (instHSub.hSub b 1)) →           Or             (And (Eq (FibonacciTailDistanceGraphs.Threshold.level c x) 0)               (And (instLENat.le (instHSub.hSub b 2) x) (instLENat.le x (instHSub.hSub b 1))))             (Or (Eq (FibonacciTailDistanceGraphs.Threshold.level c x) 1)               (And (Eq (FibonacciTailDistanceGraphs.Threshold.level c x) 2)                 (And (instLENat.le (instHAdd.hAdd (instHSub.hSub b 2) (instHMul.hMul 2 c)) x)                   (instLENat.le x (instHAdd.hAdd (instHSub.hSub b 1) (instHMul.hMul 2 c))))))",
+      "FibonacciTailDistanceGraphs.restrict_four_coloring": "∀ {m N M : Nat},   instLENat.le M N →     (Exists fun C => FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 N C) →       Exists fun C => FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 M C",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "Not (Exists fun c => FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 37 c)",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "Exists fun c => FibonacciTailDistanceGraphs.IsProperFiniteColoring 2 5 12 c"
     },
-    "verify_axiom_queries_count": 12,
+    "verify_axiom_queries_count": 43,
     "trusted_definition_surface": [
       "FibonacciTailDistanceGraphs.FibTailColorable (FibonacciTailDistanceGraphs.Defs)",
       "FibonacciTailDistanceGraphs.InFibTail (FibonacciTailDistanceGraphs.Defs)",
       "FibonacciTailDistanceGraphs.IsProperFibTailColoring (FibonacciTailDistanceGraphs.Defs)",
       "FibonacciTailDistanceGraphs.IsProperFiniteColoring (FibonacciTailDistanceGraphs.Defs)",
+      "FibonacciTailDistanceGraphs.Threshold.Across (FibonacciTailDistanceGraphs.ColumnGeometry)",
+      "FibonacciTailDistanceGraphs.Threshold.bits (FibonacciTailDistanceGraphs.StepCycle)",
+      "FibonacciTailDistanceGraphs.Threshold.bits._proof_2 (FibonacciTailDistanceGraphs.StepCycle)",
+      "FibonacciTailDistanceGraphs.Threshold.level (FibonacciTailDistanceGraphs.ColumnGeometry)",
+      "FibonacciTailDistanceGraphs.Threshold.paint (FibonacciTailDistanceGraphs.ColumnColoring)",
       "FibonacciTailDistanceGraphs.fiveColoring (FibonacciTailDistanceGraphs.Defs)",
       "FibonacciTailDistanceGraphs.fiveColoring._proof_1 (FibonacciTailDistanceGraphs.Defs)",
       "FibonacciTailDistanceGraphs.phi (FibonacciTailDistanceGraphs.Defs)",
@@ -396,9 +711,9 @@
       "FibonacciTailDistanceGraphs.tableSix._proof_1 (FibonacciTailDistanceGraphs.Defs)",
       "FibonacciTailDistanceGraphs.tableSix.match_1 (FibonacciTailDistanceGraphs.Defs)"
     ],
-    "custom_definition_count": 18,
-    "spec_comparator_checked": 21,
-    "spec_comparator_theorems_checked": 9,
+    "custom_definition_count": 23,
+    "spec_comparator_checked": 26,
+    "spec_comparator_theorems_checked": 14,
     "spec_comparator_definitions_checked": 12,
     "spec_mismatches": []
   },
@@ -415,7 +730,12 @@
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "∃ (c : Fin 36 → Fin 5), FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 36 c",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "¬FibonacciTailDistanceGraphs.FibTailColorable 3 5",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "∀ (m : ℕ), 2 ≤ m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 6 FibonacciTailDistanceGraphs.sixColoring",
-      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "(FibonacciTailDistanceGraphs.FibTailColorable 2 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 2 5) ∧ FibonacciTailDistanceGraphs.FibTailColorable 3 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 3 5"
+      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "(FibonacciTailDistanceGraphs.FibTailColorable 2 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 2 5) ∧ FibonacciTailDistanceGraphs.FibTailColorable 3 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 3 5",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "∀ (m : ℕ),\n  4 ≤ m →\n    have s := if m % 3 = 1 then m + 1 else m;\n    ¬∃ (C : Fin (2 * Nat.fib (s + 3) - 1) → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 (2 * Nat.fib (s + 3) - 1) C",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "∀ (m : ℕ),\n  4 ≤ m →\n    have s := if m % 3 = 1 then m + 1 else m;\n    ∃ (C : Fin (2 * Nat.fib (s + 3) - 2) → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 (2 * Nat.fib (s + 3) - 2) C",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "∀ (m N : ℕ),\n  4 ≤ m →\n    have s := if m % 3 = 1 then m + 1 else m;\n    (∃ (C : Fin N → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring m 4 N C) ↔ N < 2 * Nat.fib (s + 3) - 1",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "¬∃ (c : Fin 37 → Fin 5), FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 37 c",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "∃ (c : Fin 12 → Fin 5), FibonacciTailDistanceGraphs.IsProperFiniteColoring 2 5 12 c"
     },
     "statement_sha256": {
       "FibonacciTailDistanceGraphs.not_four_colorable": "d1a2cb88b00de834326e70ca69bbde5615e7750f3484fdda4588b26bcc87a924",
@@ -426,7 +746,12 @@
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "b55d10a2f8ee23890a21d8f57986d6d4c0687e5a657898be3de780a1e416128d",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "d616da988d0c0b210d8ec79a0472764b181bda006adf950b42ee627479503386",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "17aa7101ed21c1aaa567f8d5d7feddd8b86964cc909a5bd75062dd004406c1ca",
-      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "d5f35c3ca5833ea8d9651d27f13a1f620ce9f2d37de1eda66e6f3c67faf0b663"
+      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "d5f35c3ca5833ea8d9651d27f13a1f620ce9f2d37de1eda66e6f3c67faf0b663",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "87e54d7b4c5dc72b4b23ae170d4cf5b8b4fc4fb169a42d6e800267a923d727bc",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "444236599abfe9c6ca408781768c08896f2d1e59ff2a6e866b3686606a01ba4d",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "4c64e53000a8daa0974e24b7fe7b7a32de85164f122983c8a079cf46905c113e",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "421a4b9c88a897b7d72157b2991544fd1ffa5b81d75e5a9bde6ab4db454e670b",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "53abc68f0b871fd54dc23840d5d6b08c0983bdacdb7e2fe7f45578819dab5ada"
     },
     "binders": {
       "FibonacciTailDistanceGraphs.not_four_colorable": 2,
@@ -437,7 +762,12 @@
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": 0,
       "FibonacciTailDistanceGraphs.not_five_colorable_three": 0,
       "FibonacciTailDistanceGraphs.sixColoring_isProper": 5,
-      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": 0
+      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": 0,
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": 2,
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": 2,
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": 3,
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": 0,
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": 0
     },
     "witness_coverage": {
       "FibonacciTailDistanceGraphs.not_four_colorable": "required",
@@ -448,7 +778,12 @@
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "inapplicable",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "inapplicable",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "required",
-      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "inapplicable"
+      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "inapplicable",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "required",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "required",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "required",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "inapplicable",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "inapplicable"
     },
     "nonvacuity": {
       "FibonacciTailDistanceGraphs.not_four_colorable": "∃ (m : ℕ) (_ : 1 ≤ m), True",
@@ -459,22 +794,44 @@
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "True",
       "FibonacciTailDistanceGraphs.not_five_colorable_three": "True",
       "FibonacciTailDistanceGraphs.sixColoring_isProper": "∃ (m : ℕ) (_ : 2 ≤ m) (x : ℤ) (y : ℤ) (_ : FibonacciTailDistanceGraphs.InFibTail m |x - y|), True",
-      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "True"
+      "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "True",
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": "∃ (m : ℕ) (_ : 4 ≤ m), True",
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": "∃ (m : ℕ) (_ : 4 ≤ m), True",
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": "∃ (m : ℕ) (N : ℕ) (_ : 4 ≤ m), True",
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": "True",
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": "True"
     },
     "witnesses": {
       "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four": [
-        "FibonacciTailDistanceGraphs.Sanity.nonvac_exact_five_colors_of_ge_four"
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_exact_five_colors_of_ge_four",
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_four_colorable_below_threshold",
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable_at_threshold"
       ],
       "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": [],
       "FibonacciTailDistanceGraphs.fib_mul_phi_eq": [],
+      "FibonacciTailDistanceGraphs.finite_four_colorable_iff": [
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_finite_four_colorable_iff"
+      ],
       "FibonacciTailDistanceGraphs.fiveColoring_isProper": [
         "FibonacciTailDistanceGraphs.Sanity.nonvac_fiveColoring_isProper"
       ],
       "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": [],
+      "FibonacciTailDistanceGraphs.five_colorable_two_on_twelve": [],
+      "FibonacciTailDistanceGraphs.four_colorable_below_threshold": [
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_exact_five_colors_of_ge_four",
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_four_colorable_below_threshold",
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable_at_threshold"
+      ],
       "FibonacciTailDistanceGraphs.not_five_colorable_three": [],
+      "FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven": [],
       "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen": [],
       "FibonacciTailDistanceGraphs.not_four_colorable": [
         "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable"
+      ],
+      "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold": [
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_exact_five_colors_of_ge_four",
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_four_colorable_below_threshold",
+        "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable_at_threshold"
       ],
       "FibonacciTailDistanceGraphs.sixColoring_isProper": [
         "FibonacciTailDistanceGraphs.Sanity.nonvac_sixColoring_isProper"
@@ -505,6 +862,69 @@
       "FibonacciTailDistanceGraphs.tableSix"
     ],
     "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "FibonacciTailDistanceGraphs.finite_four_colorable_iff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "FibonacciTailDistanceGraphs.four_colorable_below_threshold",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "FibonacciTailDistanceGraphs.not_four_colorable_at_threshold",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
       {
         "file": "Challenge",
         "line": null,
@@ -563,6 +983,14 @@
         ],
         "name": "FibonacciTailDistanceGraphs.Sanity.sixColoring_neg",
         "statement": "FibonacciTailDistanceGraphs.sixColoring 0 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable_at_threshold",
+        "statement": "∃ (m : ℕ) (_ : 4 ≤ m), True"
       },
       {
         "axioms": [
@@ -673,12 +1101,40 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibonacciTailDistanceGraphs.IsProperFiniteColoring"
+        ],
+        "name": "FibonacciTailDistanceGraphs.Sanity.endpoints_6",
+        "statement": "(∃ (C : Fin 66 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 6 4 66 C) ∧ ¬∃ (C : Fin 67 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 6 4 67 C"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "negative",
         "constants": [
           "FibonacciTailDistanceGraphs.phi"
         ],
         "name": "FibonacciTailDistanceGraphs.Sanity.phi_neg",
         "statement": "FibonacciTailDistanceGraphs.phi ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibonacciTailDistanceGraphs.IsProperFiniteColoring"
+        ],
+        "name": "FibonacciTailDistanceGraphs.Sanity.empty_interval",
+        "statement": "∃ (C : Fin 0 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 6 4 0 C"
       },
       {
         "axioms": [
@@ -774,6 +1230,14 @@
         "statement": "FibonacciTailDistanceGraphs.tableSix 1 0 ≠ 5"
       },
       {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "FibonacciTailDistanceGraphs.Sanity.nonvac_finite_four_colorable_iff",
+        "statement": "∃ (m : ℕ) (N : ℕ) (_ : 4 ≤ m), True"
+      },
+      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -809,11 +1273,39 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "FibonacciTailDistanceGraphs.IsProperFiniteColoring"
+        ],
+        "name": "FibonacciTailDistanceGraphs.Sanity.endpoints_4",
+        "statement": "(∃ (C : Fin 40 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 4 4 40 C) ∧ ¬∃ (C : Fin 41 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 4 4 41 C"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "FibonacciTailDistanceGraphs.IsProperFibTailColoring",
           "FibonacciTailDistanceGraphs.fiveColoring"
         ],
         "name": "FibonacciTailDistanceGraphs.Sanity.isProperFibTailColoring_pos",
         "statement": "FibonacciTailDistanceGraphs.IsProperFibTailColoring 4 5 FibonacciTailDistanceGraphs.fiveColoring"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibonacciTailDistanceGraphs.InFibTail"
+        ],
+        "name": "FibonacciTailDistanceGraphs.Sanity.shifted_distance",
+        "statement": "FibonacciTailDistanceGraphs.InFibTail 4 3 ∧ ¬FibonacciTailDistanceGraphs.InFibTail 5 3"
       },
       {
         "axioms": [
@@ -862,10 +1354,36 @@
         ],
         "name": "FibonacciTailDistanceGraphs.Sanity.fibTailColorable_pos",
         "statement": "FibonacciTailDistanceGraphs.FibTailColorable 4 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "FibonacciTailDistanceGraphs.Sanity.nonvac_four_colorable_below_threshold",
+        "statement": "∃ (m : ℕ) (_ : 4 ≤ m), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "FibonacciTailDistanceGraphs.IsProperFiniteColoring"
+        ],
+        "name": "FibonacciTailDistanceGraphs.Sanity.endpoints_5",
+        "statement": "(∃ (C : Fin 40 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 5 4 40 C) ∧ ¬∃ (C : Fin 41 → Fin 4), FibonacciTailDistanceGraphs.IsProperFiniteColoring 5 4 41 C"
       }
     ],
     "definition_tests": {
       "affirmative": [
+        "FibonacciTailDistanceGraphs.Sanity.empty_interval",
+        "FibonacciTailDistanceGraphs.Sanity.endpoints_4",
+        "FibonacciTailDistanceGraphs.Sanity.endpoints_5",
+        "FibonacciTailDistanceGraphs.Sanity.endpoints_6",
         "FibonacciTailDistanceGraphs.Sanity.fibTailColorable_pos",
         "FibonacciTailDistanceGraphs.Sanity.fiveColoring_pos",
         "FibonacciTailDistanceGraphs.Sanity.inFibTail_pos",
@@ -873,6 +1391,7 @@
         "FibonacciTailDistanceGraphs.Sanity.isProperFiniteColoring_pos",
         "FibonacciTailDistanceGraphs.Sanity.phi_pos",
         "FibonacciTailDistanceGraphs.Sanity.psi_pos",
+        "FibonacciTailDistanceGraphs.Sanity.shifted_distance",
         "FibonacciTailDistanceGraphs.Sanity.sixColoring_pos",
         "FibonacciTailDistanceGraphs.Sanity.tableFive_pos",
         "FibonacciTailDistanceGraphs.Sanity.tableSix_pos"

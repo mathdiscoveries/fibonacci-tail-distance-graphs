@@ -12,10 +12,8 @@ namespace FibonacciTailDistanceGraphs.Sanity
 # Definition Tests and Hypothesis-Satisfiability Witnesses (`FibonacciTailDistanceGraphs`)
 
 - Part 1: 20 affirmative and negative tests covering all 10 public definitions in `Challenge.lean`.
-- Part 2: 4 canonical hypothesis-satisfiability witnesses covering all 4 compared theorems
-  whose hypotheses are non-trivial (`not_four_colorable`, `fiveColoring_isProper`,
-  `exact_five_colors_of_ge_four`, `sixColoring_isProper`; the remaining 5 compared theorems
-  are ground or unconditional statements).
+- Part 2: witnesses for all seven conditional theorems.
+- Part 3: finite endpoint checks in all three residue classes and at size zero.
 -/
 
 /-! ## Part 1: Affirmative and Negative Tests for All 10 Public Definitions -/
@@ -103,7 +101,7 @@ theorem sixColoring_pos : sixColoring 0 = 5 := by
 theorem sixColoring_neg : sixColoring 0 ≠ 0 := by
   simp [sixColoring, tableSix]
 
-/-! ## Part 2: Hypothesis-Satisfiability Witnesses for All 4 Conditional Compared Theorems -/
+/-! ## Part 2: Hypothesis-Satisfiability Witnesses for All 7 Conditional Compared Theorems -/
 
 theorem nonvac_not_four_colorable :
     ∃ (m : ℕ) (_ : 1 ≤ m), True :=
@@ -120,5 +118,48 @@ theorem nonvac_exact_five_colors_of_ge_four :
 theorem nonvac_sixColoring_isProper :
     ∃ (m : ℕ) (_ : 2 ≤ m) (x : ℤ) (y : ℤ) (_ : InFibTail m |x - y|), True :=
   ⟨2, le_rfl, 0, 1, ⟨2, le_rfl, by decide⟩, trivial⟩
+
+theorem nonvac_not_four_colorable_at_threshold :
+    ∃ (m : ℕ) (_ : 4 ≤ m), True :=
+  ⟨4, le_rfl, trivial⟩
+
+theorem nonvac_four_colorable_below_threshold :
+    ∃ (m : ℕ) (_ : 4 ≤ m), True :=
+  ⟨6, by decide, trivial⟩
+
+theorem nonvac_finite_four_colorable_iff :
+    ∃ (m N : ℕ) (_ : 4 ≤ m), True :=
+  ⟨5, 40, by decide, trivial⟩
+
+/-! ## Part 3: Finite threshold examples -/
+
+theorem shifted_distance : InFibTail 4 3 ∧ ¬InFibTail 5 3 := by
+  refine ⟨inFibTail_pos, ?_⟩
+  rintro ⟨j, hj, h⟩
+  have bound := Nat.fib_mono hj
+  rw [show Nat.fib 5 = 5 by decide] at bound
+  omega
+
+theorem endpoints_4 :
+    (∃ C : Fin 40 → Fin 4, IsProperFiniteColoring 4 4 40 C) ∧
+    ¬ (∃ C : Fin 41 → Fin 4, IsProperFiniteColoring 4 4 41 C) :=
+  ⟨four_colorable_below_threshold 4 (by decide),
+    not_four_colorable_at_threshold 4 (by decide)⟩
+
+theorem endpoints_5 :
+    (∃ C : Fin 40 → Fin 4, IsProperFiniteColoring 5 4 40 C) ∧
+    ¬ (∃ C : Fin 41 → Fin 4, IsProperFiniteColoring 5 4 41 C) :=
+  ⟨four_colorable_below_threshold 5 (by decide),
+    not_four_colorable_at_threshold 5 (by decide)⟩
+
+theorem endpoints_6 :
+    (∃ C : Fin 66 → Fin 4, IsProperFiniteColoring 6 4 66 C) ∧
+    ¬ (∃ C : Fin 67 → Fin 4, IsProperFiniteColoring 6 4 67 C) :=
+  ⟨four_colorable_below_threshold 6 (by decide),
+    not_four_colorable_at_threshold 6 (by decide)⟩
+
+theorem empty_interval :
+    ∃ C : Fin 0 → Fin 4, IsProperFiniteColoring 6 4 0 C :=
+  (finite_four_colorable_iff 6 0 (by decide)).mpr (by decide)
 
 end FibonacciTailDistanceGraphs.Sanity

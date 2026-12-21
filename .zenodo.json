@@ -1,7 +1,7 @@
 {
   "title": "Every Fibonacci Tail from F_4 On Needs Exactly Five Colors (Lean 4 Formalization)",
   "upload_type": "software",
-  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization of the exact chromatic numbers of the Fibonacci tail integer distance graphs G(Z, D_m) with D_m = {F_j : j >= m} (F_1 = F_2 = 1): chi = 5 for every m >= 4 via an explicit 2 x 12 table in parity and floor(6 n phi) mod 12 plus a triangle-sharing 4-clique period-2 lower bound, and chi = 6 for m = 2 and m = 3 via an explicit 2 x 6 table and pure-kernel verified refutation trees on {0,...,12} and {0,...,36} (sharp against an explicit 5-coloring of {0,...,35}). All 9 compared theorems are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs",
+  "description": "The Fibonacci tail graph joins integers whose absolute difference is a Fibonacci number with index at least m. Its chromatic number is five for m ≥ 4 and six for m = 2 and m = 3. For m ≥ 4, put s = m + 1 when m ≡ 1 (mod 3) and s = m otherwise. The least number of consecutive integers that cannot be properly colored with four colors is 2 F_(s+3) − 1. The Lean 4.35.0 kernel checks all 14 of 14 compared theorems, including the two finite endpoints and the criterion for all interval sizes. The axiom report covers 43 declarations. The clique maximum and subsequence limits have proofs in the text only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "creators": [
     {
       "name": "Hughes, Tyler B.",
@@ -50,6 +50,16 @@
     },
     {
       "identifier": "https://doi.org/10.1080/00150517.2026.2662363",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.46298/dmtcs.3391",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0012-365X(00)00243-0",
       "relation": "references",
       "resource_type": "publication-article"
     }
