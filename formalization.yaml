@@ -120,7 +120,7 @@ sources:
     location: "Fibonacci Quart. 63(2) (2025), 456-468"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background related article on Fibonacci distance graphs; bibliographic metadata verified via Crossref and OpenAlex, paywalled full article not read. Not a dependency of the Lean proofs."
+    note: "We read the published abstract only. It treats ordinary and fractional coloring for Fibonacci distances. Its overlap with the integer tail classification (including m = 3 and m ≥ 4) and the sharp finite intervals is unknown. We make no priority claim. Not a dependency of the Lean proofs."
   - title: "Motzkin's maximal density problem with Fibonacci numbers"
     authors:
       - "A. Srivastava"
@@ -151,7 +151,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Lean 4.35.0 with Mathlib. The 14 of 14 compared statements include nine core claims and five supporting results. The proofs use only standard axioms, with no native_decide or sorry outside the Challenge.lean statement stubs."
+  scope: "Lean 4.35.0 with Mathlib. The 14 of 14 compared statements include nine core claims and five supporting results. The proofs use only standard axioms, with no native_decide or sorry outside the Challenge.lean statement stubs. The clique maximum and the two subsequential limits are proved only in the companion text."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -168,7 +168,7 @@ automation:
         hardware: "cloud build VM and local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel (lake build on Solution.lean and FibonacciTailDistanceGraphs, plus Verify.lean axiom checks; Challenge.lean retains Palomar Comparator sorry placeholders, and independent Palomar Comparator verification runs in the Palomar submission pipeline after submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). The model list covers the recorded specification and fidelity work. Full prompt transcripts are omitted. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Full prompt transcripts are omitted. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -177,7 +177,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "The automated statement-fidelity assessment in FibonacciTailDistanceGraphs/fidelity.json compared the Lean theorem statements, definitions and witnesses against the informal mathematical claims and checked the interval endpoints. Verify.lean queries 43 declarations, including all 14 compared statements and 29 supporting declarations. Sanity.lean checks definition behavior, hypothesis witnesses, the empty interval and finite endpoints. The independent Lean construction uses explicit column colors. No human mathematician has yet refereed the proof."
+  notes: "The automated statement-fidelity assessment in FibonacciTailDistanceGraphs/fidelity.json compared the Lean theorem statements, definitions and witnesses against the informal mathematical claims and checked the interval endpoints. Verify.lean queries 43 declarations, including all 14 compared statements and 29 supporting declarations. Sanity.lean checks definition behavior, hypothesis witnesses, the empty interval and finite endpoints. The C9 construction gives explicit colors at the exceptional columns. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "FibonacciTailDistanceGraphs"

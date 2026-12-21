@@ -1,0 +1,137 @@
+{
+  "solver": "Kissat",
+  "replay_version": "4.0.4",
+  "encoding": "DIMACS CNF",
+  "script_sha256": "4420d589b3efc035d6c5d238fb8313aaea603564b138a84ccc0794996ea0d626",
+  "original_log_sha256": "b1130b5430b67e6bdf00116a647450b7d08c3ed668df5cc6aa45294cc161078e",
+  "cases": [
+    {
+      "m": 2,
+      "vertices": 12,
+      "colors": 5,
+      "file": "m2_N12_k5.cnf",
+      "sha256": "d8ea8b32cd8b23114a841cc5e12275dcc67fe7528906f3d10c572ba2a09fd442",
+      "result": "SAT"
+    },
+    {
+      "m": 2,
+      "vertices": 13,
+      "colors": 5,
+      "file": "m2_N13_k5.cnf",
+      "sha256": "6e70b5ec9d600a1f6180d43f1c7b1c9ef0536e8dbe080ac2b1dae73c0287671e",
+      "result": "UNSAT"
+    },
+    {
+      "m": 3,
+      "vertices": 36,
+      "colors": 5,
+      "file": "m3_N36_k5.cnf",
+      "sha256": "10b8b3673bbdaf21b54dba90f62949f26d6e373a14dafc371aa07bc7e019c775",
+      "result": "SAT"
+    },
+    {
+      "m": 3,
+      "vertices": 37,
+      "colors": 5,
+      "file": "m3_N37_k5.cnf",
+      "sha256": "ab41058d4a68e445630026ef2319e18577dad7c2834e9250d10c9134fc936ede",
+      "result": "UNSAT"
+    },
+    {
+      "m": 4,
+      "vertices": 40,
+      "colors": 4,
+      "file": "m4_N40_k4.cnf",
+      "sha256": "8780953120d01a5bf6cbc36fa5fb211171c49118423dc5b65180d6c4f494ac02",
+      "result": "SAT"
+    },
+    {
+      "m": 4,
+      "vertices": 41,
+      "colors": 4,
+      "file": "m4_N41_k4.cnf",
+      "sha256": "bdf01177aa406606532d0746cb47cc491e232f8cfe35d2735bd8b55d71cb4398",
+      "result": "UNSAT"
+    },
+    {
+      "m": 5,
+      "vertices": 40,
+      "colors": 4,
+      "file": "m5_N40_k4.cnf",
+      "sha256": "23d3eacba82a1962a0cfdb387637a2ac5e3e6162ad410992921105ce6ebce5b6",
+      "result": "SAT"
+    },
+    {
+      "m": 5,
+      "vertices": 41,
+      "colors": 4,
+      "file": "m5_N41_k4.cnf",
+      "sha256": "35ce37fca4fd46835e66246fc1ddb69c7b930490d3b54710639e9c361fa6c5c8",
+      "result": "UNSAT"
+    },
+    {
+      "m": 6,
+      "vertices": 66,
+      "colors": 4,
+      "file": "m6_N66_k4.cnf",
+      "sha256": "5e1663ca1f8596353e7db44377e0af559251a4756c8074195f3a3ffdcc9c6daa",
+      "result": "SAT"
+    },
+    {
+      "m": 6,
+      "vertices": 67,
+      "colors": 4,
+      "file": "m6_N67_k4.cnf",
+      "sha256": "d6164c1f40fb054917b30cf3436e86346d983d2139b5939f602b7b167d3399eb",
+      "result": "UNSAT"
+    },
+    {
+      "m": 7,
+      "vertices": 176,
+      "colors": 4,
+      "file": "m7_N176_k4.cnf",
+      "sha256": "7e671556467cf6ff7d61889a44e6c9349738d2dcc87b9ae3dc887f4deeb9cb23",
+      "result": "SAT"
+    },
+    {
+      "m": 7,
+      "vertices": 177,
+      "colors": 4,
+      "file": "m7_N177_k4.cnf",
+      "sha256": "e12ac6c0e2df0004b633170f271460cbd6b35970f5cb694046d68df2cf31de49",
+      "result": "UNSAT"
+    },
+    {
+      "m": 8,
+      "vertices": 176,
+      "colors": 4,
+      "file": "m8_N176_k4.cnf",
+      "sha256": "6dca561c8647ce61e3e2f65c6c44b681ffa9fcd9b7cabaeedab0c8278c88e70c",
+      "result": "SAT"
+    },
+    {
+      "m": 8,
+      "vertices": 177,
+      "colors": 4,
+      "file": "m8_N177_k4.cnf",
+      "sha256": "b657318e1a79305dd5fb922e8a42aaa47b6cb76a3bdf4f42433a688210a8ba4f",
+      "result": "UNSAT"
+    },
+    {
+      "m": 9,
+      "vertices": 286,
+      "colors": 4,
+      "file": "m9_N286_k4.cnf",
+      "sha256": "aeec16aaeb132e1c12cb9e8b9d1b929ea7057b9e7c4121475714029e95b74b2e",
+      "result": "SAT"
+    },
+    {
+      "m": 9,
+      "vertices": 287,
+      "colors": 4,
+      "file": "m9_N287_k4.cnf",
+      "sha256": "691a1610c042731715cb4b8845376dcdabd4f4cd6665f194c26c4a5a7eb19054",
+      "result": "UNSAT"
+    }
+  ]
+}

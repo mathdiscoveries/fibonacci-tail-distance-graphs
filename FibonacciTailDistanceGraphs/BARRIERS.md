@@ -11,9 +11,10 @@ certified directly in the Lean 4 kernel via the verified `Refute5` proof-tree ch
 
 ## Primary Antecedents and Literature Scope (Not Lean Hypotheses)
 
-Neither antecedent below is used as an external hypothesis in any Lean theorem; every theorem in
-`FibonacciTailDistanceGraphs` is proved from scratch in pure-kernel Lean 4:
+The Lean proofs use no literature result as a hypothesis. The clique maximum and the two subsequential limits are proved only in the companion text.
 
+- J. Barajas and O. Serra, [Distance graphs with maximum chromatic number](https://doi.org/10.46298/dmtcs.3391) (2005). The classification in the abstract gives the integer lower bound using four consecutive Fibonacci distances starting at an even term. The sharp interval criterion and colorings use separate arguments.
+- A. Kemnitz and M. Marangio, [Chromatic numbers of integer distance graphs](https://doi.org/10.1016/S0012-365X(00)00243-0) (2001). Abstract read. For the parity result we rely on its attribution in Barajas and Serra.
 - **H. Ardal, D. S. Gunderson, V. Jungić, B. M. Landman, and K. Williamson**, *Ramsey results
   involving the Fibonacci numbers*, *Fibonacci Quart.* 46/47 (2008/09), no. 1, 10–17 (Theorem 4.4,
   full text read via `fq.math.ca`): supplies the prior 6-coloring upper bound for the full Fibonacci
@@ -30,5 +31,4 @@ Neither antecedent below is used as an external hypothesis in any Lean theorem; 
 - **A. Srivastava (2026)**, *Motzkin's maximal density problem with Fibonacci numbers*, *Fibonacci Quart.* (2026), `doi:10.1080/00150517.2026.2662363` (Crossref metadata and OpenAlex `W7168254794` indexed abstract read; paywalled full article not inspected): reports that Motzkin's maximal density `μ(D_2)` of the full Fibonacci set `D_2` is irrational. Because consecutive gaps in any `D_2`-independent set are at least 4, never 5, and never two consecutive 4s (since `8 ∈ D_2`), successive gap pairs sum to at least 10, giving `μ(D_2) ≤ 1/5`; irrationality forces `μ(D_2) < 1/5`, ruling out a 5-coloring of `G(ℤ^+, D_2)` and, with Ardal et al. (2008/09) and compactness, implying `χ(G(ℤ, D_2)) = 6`. This gap argument relies on distance `1 ∈ D_2` and does not transfer to `D_3`, the 13- or 37-vertex finite thresholds, or `m ≥ 4`.
 - **Access caveat (A. Srivastava, 2025):** A. Srivastava, *Fractional chromatic numbers and chromatic
   numbers for the Fibonacci distance graphs*, *Fibonacci Quart.* 63(2) (2025), 456–468
-  (`doi:10.1080/00150517.2025.2503249`), is paywalled; bibliographic metadata was verified via
-  Crossref and OpenAlex (`W4413370707`), while the full article was not inspected.
+  (`doi:10.1080/00150517.2025.2503249`). We read the published abstract only. It treats ordinary and fractional coloring for Fibonacci distances. Its overlap with the integer tail classification (including m = 3 and m ≥ 4) and the sharp finite intervals is unknown. We make no priority claim.
