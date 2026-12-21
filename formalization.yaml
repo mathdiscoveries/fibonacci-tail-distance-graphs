@@ -18,12 +18,12 @@ sources:
   - title: "Every Fibonacci Tail from F_4 On Needs Exactly Five Colors"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs"
+    id: "https://doi.org/10.5281/zenodo.25487931"
     type: paper
-    location: "https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs"
+    location: "https://doi.org/10.5281/zenodo.25487931"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion research destination stating the exact chromatic numbers of the Fibonacci tail integer distance graphs formalized across all 9 compared theorems in this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion research destination stating the exact chromatic numbers of the Fibonacci tail integer distance graphs formalized across all 9 compared theorems in this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs."
   - title: "Ramsey results involving the Fibonacci numbers"
     authors:
       - "H. Ardal"
