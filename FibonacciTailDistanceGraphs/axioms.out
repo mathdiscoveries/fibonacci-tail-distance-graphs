@@ -1,0 +1,38 @@
+FibonacciTailDistanceGraphs.four_coloring_period_two_fib : ∀ (m : ℕ) (c : ℤ → Fin 4),
+  1 ≤ m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 4 c → ∀ (n : ℤ), c (n + 2 * ↑(Nat.fib (m + 2))) = c n
+'FibonacciTailDistanceGraphs.four_coloring_period_two_fib' depends on axioms: [propext, Quot.sound]
+FibonacciTailDistanceGraphs.not_four_colorable : ∀ (m : ℕ), 1 ≤ m → ¬FibonacciTailDistanceGraphs.FibTailColorable m 4
+'FibonacciTailDistanceGraphs.not_four_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.fib_mul_phi_eq : ∀ (j : ℕ),
+  ↑(Nat.fib j) * FibonacciTailDistanceGraphs.phi = ↑(Nat.fib (j + 1)) - FibonacciTailDistanceGraphs.psi ^ j
+'FibonacciTailDistanceGraphs.fib_mul_phi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.fiveColoring_isProper : ∀ (m : ℕ),
+  4 ≤ m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 5 FibonacciTailDistanceGraphs.fiveColoring
+'FibonacciTailDistanceGraphs.fiveColoring_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four : ∀ (m : ℕ),
+  4 ≤ m → FibonacciTailDistanceGraphs.FibTailColorable m 5 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable m 4
+'FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen : ¬∃ c,
+    FibonacciTailDistanceGraphs.IsProperFiniteColoring 2 5 13 c
+'FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FibonacciTailDistanceGraphs.witnessColoring36 : Fin 36 → Fin 5
+'FibonacciTailDistanceGraphs.witnessColoring36' depends on axioms: [propext]
+FibonacciTailDistanceGraphs.witnessColoring36_isProper : FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 36
+  FibonacciTailDistanceGraphs.witnessColoring36
+'FibonacciTailDistanceGraphs.witnessColoring36_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six : ∃ c,
+  FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 36 c
+'FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FibonacciTailDistanceGraphs.not_five_colorable_three : ¬FibonacciTailDistanceGraphs.FibTailColorable 3 5
+'FibonacciTailDistanceGraphs.not_five_colorable_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.sixColoring_isProper : ∀ (m : ℕ),
+  2 ≤ m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 6 FibonacciTailDistanceGraphs.sixColoring
+'FibonacciTailDistanceGraphs.sixColoring_isProper' depends on axioms: [propext, Classical.choice, Quot.sound]
+FibonacciTailDistanceGraphs.exact_six_colors_two_and_three : (FibonacciTailDistanceGraphs.FibTailColorable 2 6 ∧
+    ¬FibonacciTailDistanceGraphs.FibTailColorable 2 5) ∧
+  FibonacciTailDistanceGraphs.FibTailColorable 3 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 3 5
+'FibonacciTailDistanceGraphs.exact_six_colors_two_and_three' depends on axioms: [propext, Classical.choice, Quot.sound]

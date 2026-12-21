@@ -1,0 +1,52 @@
+{
+  "title": "Every Fibonacci Tail from F_4 On Needs Exactly Five Colors (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization of the exact chromatic numbers of the Fibonacci tail integer distance graphs G(Z, D_m) with D_m = {F_j : j >= m} (F_1 = F_2 = 1): chi = 5 for every m >= 4 via an explicit 2 x 12 table in parity and floor(6 n phi) mod 12 plus a triangle-sharing 4-clique period-2 lower bound, and chi = 6 for m = 2 and m = 3 via an explicit 2 x 6 table and pure-kernel verified refutation trees on {0,...,12} and {0,...,36} (sharp against an explicit 5-coloring of {0,...,35}). All 9 compared theorems are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "graph theory",
+    "distance graphs",
+    "Fibonacci numbers",
+    "chromatic number"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.33744",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1080/00150517.2025.2503249",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.10687810",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.09474",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/00150517.2026.2662363",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

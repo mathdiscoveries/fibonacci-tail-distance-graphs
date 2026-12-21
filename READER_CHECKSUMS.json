@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": "FibonacciTailDistanceGraphs/fidelity-packet-record.json",
+      "source_sha256": "1c0f5477caf7fe494c4905a537817807e416b4480d7b65b14c64666e7e4076aa",
+      "source_lines": 77,
+      "reader_sha256": "124e6aa6b0540769e3c4bb8a6d166a3759241557fbd80e994c74316ab1934189",
+      "reader_lines": 72,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "FibonacciTailDistanceGraphs/fidelity.json",
+      "source_sha256": "18526ccd4f258802d7674dc806b6d5e40333463c6c915772f376fd297f07d8ac",
+      "source_lines": 182,
+      "reader_sha256": "63eb95d5446f57b12948d15e13674116ba7e588b64ea60775d10dc81d8503c22",
+      "reader_lines": 150,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "FibonacciTailDistanceGraphs/receipt.json",
+      "source_sha256": "396e8c8c693cc37cdcc31ce4c7cf8ee37bd58040d251a21fd441e459cbc719f3",
+      "source_lines": 1084,
+      "reader_sha256": "2577403533d0dbe76f11e42a761ae811e2069e98f74883c62954af66aad5290a",
+      "reader_lines": 894,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "0e0dcc408fcb3b3250aefcbb79069e77cb70d5e3604ef37c8a7a4c6ba7092154",
+      "source_lines": 75,
+      "reader_sha256": "6a0e06255c45fab2b6d765ae3195c7f3bb55c48caeb1283b673613118949b1fa",
+      "reader_lines": 77,
+      "summary": "reader checksum note added"
+    }
+  ]
+}

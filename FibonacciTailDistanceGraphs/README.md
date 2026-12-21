@@ -1,0 +1,29 @@
+# `FibonacciTailDistanceGraphs`: Library Notes
+
+Unconditional pure-kernel Lean 4 (`v4.35.0`, targeted Mathlib imports) formalization of the
+exact chromatic numbers of the Fibonacci tail distance graphs `G(ℤ, D_m)` (`D_m = {F_j : j ≥ m}`,
+`F_1 = F_2 = 1`) for all `m ≥ 2`.
+
+## Proof Architecture
+
+1. **`Defs.lean`**: Defines `InFibTail`, `IsProperFibTailColoring`, `FibTailColorable`,
+   `IsProperFiniteColoring`, `phi`, `psi`, `tableFive`, `fiveColoring`, `tableSix`, and `sixColoring`.
+2. **`LowerBoundFour.lean`**: Proves `four_coloring_period_two_fib` (two 4-cliques sharing a
+   triangle force period `2 F_{m+2}`) and `not_four_colorable` (Bézout for consecutive Fibonacci
+   numbers forces period `2`, contradicting the even distance `F_{3m} ∈ D_m`).
+3. **`UpperBoundTables.lean`**: Proves `fib_mul_phi_eq` (`F_j · φ = F_{j+1} - ψ^j`), bounds
+   `6 |ψ|^j < 1` (`j ≥ 4`) and `3 |ψ|^j < 1` (`j ≥ 3`), derives the period-6 quotient shifts, and
+   proves `fiveColoring_isProper`, `exact_five_colors_of_ge_four`, and `sixColoring_isProper`.
+4. **`FiniteRefutation.lean`**: Defines a minimal 2-constructor refutation tree `Refute5 N`, proves
+   `checkRoot_sound` by pure structural induction (zero `native_decide`), certifies non-5-colorability
+   on `{0, ..., 12}` (`D_2`) and `{0, ..., 36}` (`D_3`), exhibits `witnessColoring36` for sharpness
+   on `{0, ..., 35}`, and concludes `exact_six_colors_two_and_three`.
+5. **`Sanity.lean` and `Verify.lean`**: 20 affirmative/negative definition tests + 4 canonical
+   hypothesis-satisfiability witnesses (`Sanity.lean`), and kernel `#print axioms` audit over
+   12 explicitly listed declarations (`Verify.lean`).
+
+## Trust Boundary
+
+All 9 compared theorems (6 core + 3 auxiliary) are proved unconditionally in pure-kernel Lean 4
+with zero `sorry` outside `Challenge.lean`, zero `native_decide`, zero external hypotheses, and
+Lean's standard three axioms (`propext`, `Classical.choice`, `Quot.sound`) only.

@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "target": "FibonacciTailDistanceGraphs",
+  "spec_module": "Challenge",
+  "sources_sha256": "af331e1de34807c01c7a8dc7ba7246aaf677157952dc45072984985043842423",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": "Statement fidelity for the Fibonacci tail distance graphs on ℤ with Nat.fib indexing. No four colors suffice for m ≥ 1. The exact minimum is five for m ≥ 4 and six for m = 2 and 3. The fixed five- and six-color tables apply for m ≥ 4 and m ≥ 2 respectively. The auxiliary claims cover the real shift identity for all natural j, exclusion of five colors on 0 through 12 for m = 2 and existence of a five-coloring on 0 through 35 for m = 3. The nine statements have zero external hypotheses. No human mathematician has yet refereed the proof.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "For every integer `m >= 1` (in particular every `m >= 4`), the integer distance graph `G(Z, D_m)` is not 4-colorable.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FibonacciTailDistanceGraphs.not_four_colorable",
+      "lean_statement_sha256": "d1a2cb88b00de834326e70ca69bbde5615e7750f3484fdda4588b26bcc87a924",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FibonacciTailDistanceGraphs.Sanity.nonvac_not_four_colorable"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every integer `m >= 4`, the explicit `2 x 12` table coloring `fiveColoring` (`n -> tableFive(n mod 2, floor(6 n phi) mod 12)`) is a proper 5-coloring of `G(Z, D_m)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FibonacciTailDistanceGraphs.fiveColoring_isProper",
+      "lean_statement_sha256": "43e8da79a1ae491485cadd3443f173ff31b24e63856710262429f0753c482f40",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FibonacciTailDistanceGraphs.Sanity.nonvac_fiveColoring_isProper"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every integer `m >= 4`, `G(Z, D_m)` requires exactly 5 colors (it is 5-colorable and not 4-colorable).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four",
+      "lean_statement_sha256": "49fbad66c420e730280e67fa19a44f7f7d59ed8f618ca88f1904911df023c7c5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FibonacciTailDistanceGraphs.Sanity.nonvac_exact_five_colors_of_ge_four"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "The integer distance graph `G(Z, D_3)` (`D_3 = {2, 3, 5, 8, ...}`) is not 5-colorable.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FibonacciTailDistanceGraphs.not_five_colorable_three",
+      "lean_statement_sha256": "d616da988d0c0b210d8ec79a0472764b181bda006adf950b42ee627479503386",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every integer `m >= 2`, the explicit `2 x 6` table coloring `sixColoring` (`n -> tableSix(n mod 2, floor(3 n phi) mod 6)`) is a proper 6-coloring of `G(Z, D_m)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FibonacciTailDistanceGraphs.sixColoring_isProper",
+      "lean_statement_sha256": "17aa7101ed21c1aaa567f8d5d7feddd8b86964cc909a5bd75062dd004406c1ca",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FibonacciTailDistanceGraphs.Sanity.nonvac_sixColoring_isProper"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "Both `G(Z, D_2)` and `G(Z, D_3)` require exactly 6 colors (each is 6-colorable and not 5-colorable).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three",
+      "lean_statement_sha256": "d5f35c3ca5833ea8d9651d27f13a1f620ce9f2d37de1eda66e6f3c67faf0b663",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "A1",
+      "informal_statement": "For every natural number `j`, `F_j * phi = F_{j+1} - psi^j`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FibonacciTailDistanceGraphs.fib_mul_phi_eq",
+      "lean_statement_sha256": "9f494cf04c64e02c8785fcce2df0427c31de0f5271429a264ff1086eafaeb93c",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "A2",
+      "informal_statement": "The 13-vertex induced interval `{0, ..., 12}` of `G(Z, D_2)` is not 5-colorable.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen",
+      "lean_statement_sha256": "598c9158ed97e4bd6e14f2dbb12e7027b20f590d44265ab7b43395611d8f5f05",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "A3",
+      "informal_statement": "The 36-vertex induced interval `{0, ..., 35}` of `G(Z, D_3)` admits a proper 5-coloring.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six",
+      "lean_statement_sha256": "b55d10a2f8ee23890a21d8f57986d6d4c0687e5a657898be3de780a1e416128d",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "footgun_signoffs": [
+    {
+      "declaration": "FibonacciTailDistanceGraphs.IsProperFibTailColoring",
+      "kind": "nat_truncating_sub",
+      "justification": "Both variables x and y belong to ℤ. Their signed difference is formed in ℤ before absolute value. For example |0 − 3| = |−3| = 3 in either vertex order, with no truncation at zero."
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.IsProperFiniteColoring",
+      "kind": "nat_truncating_sub",
+      "justification": "Each Fin N endpoint first yields its natural value and then embeds separately into ℤ. The subtraction occurs in ℤ before absolute value. Thus for N ≥ 2 the distance from 0 to the last vertex is N − 1, with neither truncation nor cyclic subtraction."
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.fib_mul_phi_eq",
+      "kind": "nat_truncating_sub",
+      "justification": "The successor index j + 1 is natural. Nat.fib (j + 1) is cast to ℝ before subtracting ψ^j, which is real even though j is natural. Real subtraction preserves signs, including the effect of subtracting a negative odd power."
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.phi",
+      "kind": "division_operator",
+      "justification": "The result type and Real.sqrt fix the quotient in ℝ. The divisor 2 is strictly positive, so the entire sum 1 + √5 is multiplied by the ordinary real inverse of 2 without rounding."
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.phi",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to the strictly positive real 5. Its value is the unique nonnegative root whose square is 5. The extension to negative arguments is unused."
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.psi",
+      "kind": "division_operator",
+      "justification": "The numerator 1 − √5 is negative in ℝ. Real division by the nonzero real 2 halves this entire difference and preserves its sign, giving −1 < ψ < 0."
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.psi",
+      "kind": "junk_value_api",
+      "justification": "The radicand of Real.sqrt is 5 > 0. The minus sign lies outside the square root, so the expression subtracts the positive root of 5 from 1 and never uses a negative radicand."
+    }
+  ]
+}

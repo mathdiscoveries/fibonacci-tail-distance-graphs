@@ -1,0 +1,346 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.FibTailColorable",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (m k : ℕ) => ∃ (c : ℤ → Fin k), FibonacciTailDistanceGraphs.IsProperFibTailColoring m k c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.InFibTail",
+      "type": "ℕ → ℤ → Prop",
+      "value": "fun (m : ℕ) (d : ℤ) => ∃ (j : ℕ), m ≤ j ∧ ↑(Nat.fib j) = d",
+      "value_typed": "fun (m : ℕ) (d : ℤ) => ∃ (j : ℕ), m ≤ j ∧ (↑(Nat.fib j) : ℤ) = d"
+    },
+    {
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.IsProperFibTailColoring",
+      "type": "ℕ → (k : ℕ) → (ℤ → Fin k) → Prop",
+      "value": "fun (m k : ℕ) (c : ℤ → Fin k) => ∀ (x y : ℤ), FibonacciTailDistanceGraphs.InFibTail m |x - y| → c x ≠ c y"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.IsProperFiniteColoring",
+      "type": "ℕ → (k N : ℕ) → (Fin N → Fin k) → Prop",
+      "value": "fun (m k N : ℕ) (c : Fin N → Fin k) => ∀ (u v : Fin N), FibonacciTailDistanceGraphs.InFibTail m |↑↑u - ↑↑v| → c u ≠ c v",
+      "value_typed": "fun (m k N : ℕ) (c : Fin N → Fin k) =>\n  ∀ (u v : Fin N), FibonacciTailDistanceGraphs.InFibTail m |(↑(↑u : ℕ) : ℤ) - (↑(↑v : ℕ) : ℤ)| → c u ≠ c v"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ZMod 12",
+        "Int.cast : ℤ → ZMod 2",
+        "Int.cast : ℤ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Int.cast : ℤ → ZMod 12",
+            "Int.cast : ℤ → ZMod 2",
+            "Int.cast : ℤ → ℝ"
+          ],
+          "name": "FibonacciTailDistanceGraphs.fiveColoring.eq_1",
+          "statement": "∀ (n : ℤ), FibonacciTailDistanceGraphs.fiveColoring n = FibonacciTailDistanceGraphs.tableFive (↑n : ZMod 2) (↑⌊6 * (↑n : ℝ) * FibonacciTailDistanceGraphs.phi⌋ : ZMod 12)"
+        }
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.fiveColoring",
+      "type": "ℤ → Fin 5",
+      "value": "fun (n : ℤ) => FibonacciTailDistanceGraphs.tableFive ↑n ↑⌊6 * ↑n * FibonacciTailDistanceGraphs.phi⌋",
+      "value_typed": "fun (n : ℤ) =>\n  FibonacciTailDistanceGraphs.tableFive (↑n : ZMod 2) (↑⌊6 * (↑n : ℝ) * FibonacciTailDistanceGraphs.phi⌋ : ZMod 12)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FibonacciTailDistanceGraphs.phi.eq_1",
+          "statement": "FibonacciTailDistanceGraphs.phi = (1 + √5) / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.phi",
+      "type": "ℝ",
+      "value": "(1 + √5) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.psi",
+      "type": "ℝ",
+      "value": "(1 - √5) / 2"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ZMod 2",
+        "Int.cast : ℤ → ZMod 6",
+        "Int.cast : ℤ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Int.cast : ℤ → ZMod 2",
+            "Int.cast : ℤ → ZMod 6",
+            "Int.cast : ℤ → ℝ"
+          ],
+          "name": "FibonacciTailDistanceGraphs.sixColoring.eq_1",
+          "statement": "∀ (n : ℤ), FibonacciTailDistanceGraphs.sixColoring n = FibonacciTailDistanceGraphs.tableSix (↑n : ZMod 2) (↑⌊3 * (↑n : ℝ) * FibonacciTailDistanceGraphs.phi⌋ : ZMod 6)"
+        }
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.sixColoring",
+      "type": "ℤ → Fin 6",
+      "value": "fun (n : ℤ) => FibonacciTailDistanceGraphs.tableSix ↑n ↑⌊3 * ↑n * FibonacciTailDistanceGraphs.phi⌋",
+      "value_typed": "fun (n : ℤ) =>\n  FibonacciTailDistanceGraphs.tableSix (↑n : ZMod 2) (↑⌊3 * (↑n : ℝ) * FibonacciTailDistanceGraphs.phi⌋ : ZMod 6)"
+    },
+    {
+      "equations": [
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_1",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 0 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨0, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_2",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 1 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨1, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_3",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 2 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨2, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_4",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 3 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨3, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_5",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 4 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨4, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_6",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 5 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨5, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_7",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 6 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨6, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_8",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 7 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨7, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_9",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 8 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨8, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_10",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 9 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨9, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_11",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 10 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨10, isLt_1⟩ = 2"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_12",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 11 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨0, isLt⟩ ⟨11, isLt_1⟩ = 2"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_13",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 0 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨0, isLt_1⟩ = 1"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_14",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 1 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨1, isLt_1⟩ = 2"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_15",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 2 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨2, isLt_1⟩ = 2"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_16",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 3 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨3, isLt_1⟩ = 0"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_17",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 4 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨4, isLt_1⟩ = 0"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_18",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 5 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨5, isLt_1⟩ = 0"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_19",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 6 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨6, isLt_1⟩ = 0"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_20",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 7 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨7, isLt_1⟩ = 0"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_21",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 8 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨8, isLt_1⟩ = 1"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_22",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 9 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨9, isLt_1⟩ = 1"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_23",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 10 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨10, isLt_1⟩ = 1"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableFive.eq_24",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 11 < 11 + 1), FibonacciTailDistanceGraphs.tableFive ⟨1, isLt⟩ ⟨11, isLt_1⟩ = 1"
+        }
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.tableFive",
+      "type": "ZMod 2 → ZMod 12 → Fin 5",
+      "value": "fun (x : ZMod 2) (x_1 : ZMod 12) =>\n  match x, x_1 with\n  | ⟨0, isLt⟩, ⟨0, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨1, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨2, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨3, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨4, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨5, isLt_1⟩ => 3\n  | ⟨0, isLt⟩, ⟨6, isLt_1⟩ => 3\n  | ⟨0, isLt⟩, ⟨7, isLt_1⟩ => 3\n  | ⟨0, isLt⟩, ⟨8, isLt_1⟩ => 3\n  | ⟨0, isLt⟩, ⟨9, isLt_1⟩ => 3\n  | ⟨0, isLt⟩, ⟨10, isLt_1⟩ => 2\n  | ⟨0, isLt⟩, ⟨11, isLt_1⟩ => 2\n  | ⟨1, isLt⟩, ⟨0, isLt_1⟩ => 1\n  | ⟨1, isLt⟩, ⟨1, isLt_1⟩ => 2\n  | ⟨1, isLt⟩, ⟨2, isLt_1⟩ => 2\n  | ⟨1, isLt⟩, ⟨3, isLt_1⟩ => 0\n  | ⟨1, isLt⟩, ⟨4, isLt_1⟩ => 0\n  | ⟨1, isLt⟩, ⟨5, isLt_1⟩ => 0\n  | ⟨1, isLt⟩, ⟨6, isLt_1⟩ => 0\n  | ⟨1, isLt⟩, ⟨7, isLt_1⟩ => 0\n  | ⟨1, isLt⟩, ⟨8, isLt_1⟩ => 1\n  | ⟨1, isLt⟩, ⟨9, isLt_1⟩ => 1\n  | ⟨1, isLt⟩, ⟨10, isLt_1⟩ => 1\n  | ⟨1, isLt⟩, ⟨11, isLt_1⟩ => 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_1",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 0 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨0, isLt⟩ ⟨0, isLt_1⟩ = 5"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_2",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 1 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨0, isLt⟩ ⟨1, isLt_1⟩ = 5"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_3",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 2 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨0, isLt⟩ ⟨2, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_4",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 3 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨0, isLt⟩ ⟨3, isLt_1⟩ = 4"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_5",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 4 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨0, isLt⟩ ⟨4, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_6",
+          "statement": "∀ (isLt : 0 < 1 + 1) (isLt_1 : 5 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨0, isLt⟩ ⟨5, isLt_1⟩ = 3"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_7",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 0 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨1, isLt⟩ ⟨0, isLt_1⟩ = 2"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_8",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 1 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨1, isLt⟩ ⟨1, isLt_1⟩ = 2"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_9",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 2 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨1, isLt⟩ ⟨2, isLt_1⟩ = 1"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_10",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 3 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨1, isLt⟩ ⟨3, isLt_1⟩ = 1"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_11",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 4 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨1, isLt⟩ ⟨4, isLt_1⟩ = 0"
+        },
+        {
+          "name": "FibonacciTailDistanceGraphs.tableSix.eq_12",
+          "statement": "∀ (isLt : 1 < 1 + 1) (isLt_1 : 5 < 5 + 1), FibonacciTailDistanceGraphs.tableSix ⟨1, isLt⟩ ⟨5, isLt_1⟩ = 0"
+        }
+      ],
+      "kind": "def",
+      "name": "FibonacciTailDistanceGraphs.tableSix",
+      "type": "ZMod 2 → ZMod 6 → Fin 6",
+      "value": "fun (x : ZMod 2) (x_1 : ZMod 6) =>\n  match x, x_1 with\n  | ⟨0, isLt⟩, ⟨0, isLt_1⟩ => 5\n  | ⟨0, isLt⟩, ⟨1, isLt_1⟩ => 5\n  | ⟨0, isLt⟩, ⟨2, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨3, isLt_1⟩ => 4\n  | ⟨0, isLt⟩, ⟨4, isLt_1⟩ => 3\n  | ⟨0, isLt⟩, ⟨5, isLt_1⟩ => 3\n  | ⟨1, isLt⟩, ⟨0, isLt_1⟩ => 2\n  | ⟨1, isLt⟩, ⟨1, isLt_1⟩ => 2\n  | ⟨1, isLt⟩, ⟨2, isLt_1⟩ => 1\n  | ⟨1, isLt⟩, ⟨3, isLt_1⟩ => 1\n  | ⟨1, isLt⟩, ⟨4, isLt_1⟩ => 0\n  | ⟨1, isLt⟩, ⟨5, isLt_1⟩ => 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "FibonacciTailDistanceGraphs.phi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.phi",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.psi",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "FibonacciTailDistanceGraphs.psi",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four",
+      "statement": "∀ (m : ℕ), 4 ≤ m → FibonacciTailDistanceGraphs.FibTailColorable m 5 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable m 4",
+      "statement_sha256": "49fbad66c420e730280e67fa19a44f7f7d59ed8f618ca88f1904911df023c7c5"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three",
+      "statement": "(FibonacciTailDistanceGraphs.FibTailColorable 2 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 2 5) ∧ FibonacciTailDistanceGraphs.FibTailColorable 3 6 ∧ ¬FibonacciTailDistanceGraphs.FibTailColorable 3 5",
+      "statement_sha256": "d5f35c3ca5833ea8d9651d27f13a1f620ce9f2d37de1eda66e6f3c67faf0b663"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "FibonacciTailDistanceGraphs.fib_mul_phi_eq",
+      "statement": "∀ (j : ℕ), ↑(Nat.fib j) * FibonacciTailDistanceGraphs.phi = ↑(Nat.fib (j + 1)) - FibonacciTailDistanceGraphs.psi ^ j",
+      "statement_sha256": "9f494cf04c64e02c8785fcce2df0427c31de0f5271429a264ff1086eafaeb93c",
+      "statement_typed": "∀ (j : ℕ), (↑(Nat.fib j) : ℝ) * FibonacciTailDistanceGraphs.phi = (↑(Nat.fib (j + 1)) : ℝ) - FibonacciTailDistanceGraphs.psi ^ j"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.fiveColoring_isProper",
+      "statement": "∀ (m : ℕ), 4 ≤ m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 5 FibonacciTailDistanceGraphs.fiveColoring",
+      "statement_sha256": "43e8da79a1ae491485cadd3443f173ff31b24e63856710262429f0753c482f40"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six",
+      "statement": "∃ (c : Fin 36 → Fin 5), FibonacciTailDistanceGraphs.IsProperFiniteColoring 3 5 36 c",
+      "statement_sha256": "b55d10a2f8ee23890a21d8f57986d6d4c0687e5a657898be3de780a1e416128d"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.not_five_colorable_three",
+      "statement": "¬FibonacciTailDistanceGraphs.FibTailColorable 3 5",
+      "statement_sha256": "d616da988d0c0b210d8ec79a0472764b181bda006adf950b42ee627479503386"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen",
+      "statement": "¬∃ (c : Fin 13 → Fin 5), FibonacciTailDistanceGraphs.IsProperFiniteColoring 2 5 13 c",
+      "statement_sha256": "598c9158ed97e4bd6e14f2dbb12e7027b20f590d44265ab7b43395611d8f5f05"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.not_four_colorable",
+      "statement": "∀ (m : ℕ), 1 ≤ m → ¬FibonacciTailDistanceGraphs.FibTailColorable m 4",
+      "statement_sha256": "d1a2cb88b00de834326e70ca69bbde5615e7750f3484fdda4588b26bcc87a924"
+    },
+    {
+      "name": "FibonacciTailDistanceGraphs.sixColoring_isProper",
+      "statement": "∀ (m : ℕ), 2 ≤ m → FibonacciTailDistanceGraphs.IsProperFibTailColoring m 6 FibonacciTailDistanceGraphs.sixColoring",
+      "statement_sha256": "17aa7101ed21c1aaa567f8d5d7feddd8b86964cc909a5bd75062dd004406c1ca"
+    }
+  ]
+}

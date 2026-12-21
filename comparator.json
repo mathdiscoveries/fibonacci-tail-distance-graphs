@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FibonacciTailDistanceGraphs.not_four_colorable",
+    "FibonacciTailDistanceGraphs.fib_mul_phi_eq",
+    "FibonacciTailDistanceGraphs.fiveColoring_isProper",
+    "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four",
+    "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen",
+    "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six",
+    "FibonacciTailDistanceGraphs.not_five_colorable_three",
+    "FibonacciTailDistanceGraphs.sixColoring_isProper",
+    "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

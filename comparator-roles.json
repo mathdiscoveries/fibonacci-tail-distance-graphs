@@ -1,0 +1,19 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "main chromatic-number theorem for the Fibonacci tail distance graphs G(Z, D_m)",
+    "aux": "supporting shift identity or finite interval sharpness/witness result, compared for completeness"
+  },
+  "roles": {
+    "FibonacciTailDistanceGraphs.not_four_colorable": "core",
+    "FibonacciTailDistanceGraphs.fib_mul_phi_eq": "aux",
+    "FibonacciTailDistanceGraphs.fiveColoring_isProper": "core",
+    "FibonacciTailDistanceGraphs.exact_five_colors_of_ge_four": "core",
+    "FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen": "aux",
+    "FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six": "aux",
+    "FibonacciTailDistanceGraphs.not_five_colorable_three": "core",
+    "FibonacciTailDistanceGraphs.sixColoring_isProper": "core",
+    "FibonacciTailDistanceGraphs.exact_six_colors_two_and_three": "core"
+  }
+}
