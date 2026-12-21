@@ -30,9 +30,14 @@ Five auxiliary results (`comparator-roles.json` role `aux`):
 
 - `FibonacciTailDistanceGraphs.fib_mul_phi_eq` (**A1**): exact identity `F_j · φ = F_{j+1} - ψ^j` for all `j : ℕ`.
 - `FibonacciTailDistanceGraphs.not_five_colorable_two_on_thirteen` (**A2**): `{0, ..., 12}` with `D_2` is not 5-colorable.
-- `FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six` (**A3**): `{0, ..., 35}` with `D_3` admits an explicit proper 5-coloring (proving sharpness of the 37-vertex interval threshold for `m = 3`).
+- `FibonacciTailDistanceGraphs.five_colorable_three_on_thirty_six` (**A3**): `{0, ..., 35}` with `D_3` admits a proper 5-coloring (proving sharpness of the 37-vertex interval threshold for `m = 3`).
 - `FibonacciTailDistanceGraphs.not_five_colorable_three_on_thirty_seven` (**A4**) excludes five colors on the first 37 vertices for m = 3.
-- `FibonacciTailDistanceGraphs.five_colorable_two_on_twelve` (**A5**) supplies five colors for the first 12 vertices for m = 2.
+- `FibonacciTailDistanceGraphs.five_colorable_two_on_twelve` (**A5**) proves that a proper 5-coloring exists on the first 12 vertices for m = 2.
+
+The statements compared for A3, A5 and C9 assert existence. Their proofs
+construct colorings. In particular, the proof of A3 uses `witnessColoring36`.
+The comparator checks the existence claim in each case without specifying
+which witness the proof must use. C2 and C5 specify the actual table colorings.
 
 ## Definition Domain Conventions
 
