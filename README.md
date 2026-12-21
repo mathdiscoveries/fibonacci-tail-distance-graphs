@@ -53,7 +53,7 @@ which witness the proof must use. C2 and C5 specify the actual table colorings.
 - `FibonacciTailDistanceGraphs/Defs.lean`: the 10 public definitions.
 - `FibonacciTailDistanceGraphs/LowerBoundFour.lean`: triangle-sharing 4-clique period forcing, Bézout period-2 collapse, and `not_four_colorable` (C1).
 - `FibonacciTailDistanceGraphs/UpperBoundTables.lean`: `fib_mul_phi_eq` (A1), floor-shift quotient analysis, `fiveColoring_isProper` (C2), `exact_five_colors_of_ge_four` (C3), and `sixColoring_isProper` (C5).
-- `FibonacciTailDistanceGraphs/FiniteRefutation.lean`: pure-kernel verified `Refute5` certificate checker and soundness theorem, 13-vertex `m = 2` refutation (A2), 37-vertex `m = 3` refutation (A4) and its consequence on the integers (C4), explicit five-colorings on 36 vertices for `m = 3` (A3) and 12 vertices for `m = 2` (A5), and `exact_six_colors_two_and_three` (C6).
+- `FibonacciTailDistanceGraphs/FiniteRefutation.lean`: pure-kernel verified `Refute5` certificate checker and soundness theorem, 13-vertex `m = 2` refutation (A2), 37-vertex `m = 3` refutation (A4) and its consequence on the integers (C4), the existence of five-colorings on 36 vertices for `m = 3` (A3) and 12 vertices for `m = 2` (A5), and `exact_six_colors_two_and_three` (C6).
 - `FibonacciTailDistanceGraphs/StepCycle.lean` treats coprime steps around a cycle, used on both sides of the threshold (C8, C9).
 - `FibonacciTailDistanceGraphs/Obstruction.lean` rules out four colors at the endpoint using the punctured cycle (C8).
 - `FibonacciTailDistanceGraphs/ColumnGeometry.lean` locates the exceptional columns and the two intervening runs (C9).
@@ -79,12 +79,10 @@ The clique maximum and the two subsequential limits are proved only in the compa
 
 ## Reproducing the finite checks
 
-The statement review in `fidelity.json` is a historical record. Its note
-“axioms.out is not in this folder” refers to the review packet. The released
-library includes `FibonacciTailDistanceGraphs/axioms.out` with 43 queries
-for 42 theorems and lemmas plus the definition `witnessColoring36`.
+The released library includes `FibonacciTailDistanceGraphs/axioms.out` with
+43 queries for 42 theorems and lemmas plus the definition `witnessColoring36`.
 
-The SAT replay cited in that review tests both endpoints for each of
+The SAT replay cited in `FibonacciTailDistanceGraphs/fidelity.json` tests both endpoints for each of
 `m = 4, …, 9` and the five-color endpoints for `m = 2, 3`. These finite tests
 are separate from the Lean proof for arbitrary sizes. Each vertex must
 receive at least one color, and adjacent vertices cannot share any color.

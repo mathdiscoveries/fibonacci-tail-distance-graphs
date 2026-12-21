@@ -637,7 +637,6 @@
   },
   "declarations_verified": 43,
   "axioms_stdout_sha256": "fe42344a2d4f50867f32e31ebca7af5280160a3e7f9f12227411d3995855e7df",
-  "axioms_out": "FibonacciTailDistanceGraphs/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1409,5 +1408,6 @@
         "FibonacciTailDistanceGraphs.Sanity.tableSix_neg"
       ]
     }
-  }
+  },
+  "axioms_out": "FibonacciTailDistanceGraphs/axioms.out"
 }

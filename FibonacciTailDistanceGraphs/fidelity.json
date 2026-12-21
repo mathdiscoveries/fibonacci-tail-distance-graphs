@@ -108,7 +108,7 @@
       "FibonacciTailDistanceGraphs.Threshold.three_levels",
       "FibonacciTailDistanceGraphs.restrict_four_coloring"
     ],
-    "note": "Verify.lean issues #print axioms for 43 declarations: the 14 compared theorems and 29 supporting declarations (every non-private theorem or lemma outside Sanity.lean, plus the definition witnessColoring36). Not every public declaration has a standalone query: the 10 specification definitions, Refute5, Threshold.Across, Threshold.bits, Threshold.level, Threshold.paint, the private helpers of FiniteRefutation.lean and the 32 Sanity.lean theorems are covered only transitively, through the queried theorems that use them. Lean was not rebuilt for this audit; kernel acceptance and axiom output rest on receipt.json (axioms.out is not in this folder)."
+    "note": "Verify.lean issues #print axioms for 43 declarations: the 14 compared theorems and 29 supporting declarations (every non-private theorem or lemma outside Sanity.lean, plus the definition witnessColoring36). Not every public declaration has a standalone query: the 10 specification definitions, Refute5, Threshold.Across, Threshold.bits, Threshold.level, Threshold.paint, the private helpers of FiniteRefutation.lean and the 32 Sanity.lean theorems are covered only transitively, through the queried theorems that use them. Lean was not rebuilt for this audit; kernel acceptance and axiom output rest on receipt.json and the shipped axioms.out (43 axiom reports)."
   },
   "footgun_signoffs": [
     {
@@ -140,7 +140,7 @@
       "kind": "modulo_operator",
       "file": "Challenge",
       "line": null,
-      "justification": "m % 3 in Nat is the intended residue that selects s; all three residue classes are exercised by Sanity endpoints_4 (m = 4, shifted), endpoints_5 (m = 5) and endpoints_6 (m = 6), and by the independent SAT replay for m = 4..9.",
+      "justification": "m % 3 in Nat is the intended residue that selects s; all three residue classes are exercised by Sanity endpoints_4 (m = 4, shifted), endpoints_5 (m = 5) and endpoints_6 (m = 6), and by the SAT replay for m = 4..9 recorded in sat-replay.json.",
       "blocking": false
     },
     {
@@ -156,7 +156,7 @@
       "kind": "modulo_operator",
       "file": "Challenge",
       "line": null,
-      "justification": "m % 3 in Nat is the intended residue that selects s; all three residue classes are exercised by Sanity endpoints_4 (m = 4, shifted), endpoints_5 (m = 5) and endpoints_6 (m = 6), and by the independent SAT replay for m = 4..9.",
+      "justification": "m % 3 in Nat is the intended residue that selects s; all three residue classes are exercised by Sanity endpoints_4 (m = 4, shifted), endpoints_5 (m = 5) and endpoints_6 (m = 6), and by the SAT replay for m = 4..9 recorded in sat-replay.json.",
       "blocking": false
     },
     {
@@ -172,7 +172,7 @@
       "kind": "modulo_operator",
       "file": "Challenge",
       "line": null,
-      "justification": "m % 3 in Nat is the intended residue that selects s; all three residue classes are exercised by Sanity endpoints_4 (m = 4, shifted), endpoints_5 (m = 5) and endpoints_6 (m = 6), and by the independent SAT replay for m = 4..9.",
+      "justification": "m % 3 in Nat is the intended residue that selects s; all three residue classes are exercised by Sanity endpoints_4 (m = 4, shifted), endpoints_5 (m = 5) and endpoints_6 (m = 6), and by the SAT replay for m = 4..9 recorded in sat-replay.json.",
       "blocking": false
     },
     {

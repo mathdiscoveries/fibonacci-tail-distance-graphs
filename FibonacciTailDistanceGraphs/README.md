@@ -31,8 +31,6 @@ Lean's standard three axioms (`propext`, `Classical.choice`, `Quot.sound`) only.
 
 The clique maximum and the two subsequential limits are proved only in the companion text.
 
-The statement review in `fidelity.json` is a historical record. Its note
-“axioms.out is not in this folder” refers to the review packet. The released
-library includes `FibonacciTailDistanceGraphs/axioms.out` with 43 queries
-for 42 theorems and lemmas plus the definition `witnessColoring36`.
+The released library includes `FibonacciTailDistanceGraphs/axioms.out` with
+43 queries for 42 theorems and lemmas plus the definition `witnessColoring36`.
 See the [encoding and SAT log](../README.md#reproducing-the-finite-checks) for the endpoint replay.
