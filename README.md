@@ -87,7 +87,11 @@ The SAT replay cited in `FibonacciTailDistanceGraphs/fidelity.json` tests both e
 are separate from the Lean proof for arbitrary sizes. Each vertex must
 receive at least one color, and adjacent vertices cannot share any color.
 Choosing one of the available colors at each vertex therefore suffices.
-Permuting the colors lets us fix the color of vertex zero.
+Permuting the colors lets us fix the color of vertex zero. In the `sat(N, k, ds, tag)`
+function below, the list comprehension `cls = [[v(i, c) for c in range(k)] for i in range(N)]`
+emits the at-least-one-color clause `[v(i, 0), ..., v(i, k - 1)]` for every vertex `i`
+before the edge-exclusion loops append `[-v(i, c), -v(i + d, c)]` and the symmetry-breaking
+unit clause `[v(0, 0)]`.
 
 <details>
 <summary>Encoding and solver log for all 16 cases</summary>
