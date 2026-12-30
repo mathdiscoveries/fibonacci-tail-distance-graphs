@@ -1,4 +1,4 @@
-# Every Fibonacci Tail from `F_4` On Needs Exactly Five Colors
+# Colouring thresholds for Fibonacci tail distance graphs
 
 Unconditional pure-kernel Lean 4 (`v4.35.0`, targeted Mathlib imports) formalization
 packaged for the Palomar Registry. It proves the exact chromatic numbers of the Fibonacci

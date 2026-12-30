@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Every Fibonacci Tail from F_4 On Needs Exactly Five Colors (Lean 4 Formalization)"
+title: "Colouring thresholds for Fibonacci tail distance graphs"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:

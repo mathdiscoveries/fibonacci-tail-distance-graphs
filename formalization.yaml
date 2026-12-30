@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Every Fibonacci Tail from F_4 On Needs Exactly Five Colors"
+  name: "Colouring thresholds for Fibonacci tail distance graphs"
   description: "Join two integers if their absolute difference is F_j for some j ≥ m, where F_1 = F_2 = 1. The exact chromatic number is five for m ≥ 4 and six for m = 2, 3. Explicit parity and floor tables attain the two upper bounds. For m ≥ 4, put s = m + 1 if m ≡ 1 (mod 3), otherwise s = m, and T = 2 F_(s+3) − 1. The induced graph on N consecutive integers admits four colors exactly when N < T. The formalization includes both endpoints and restriction to all shorter intervals. https://mathdiscoveries.org/results/fibonacci-tail-distance-graphs"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C15", "05C63", "11B39"]
 
 sources:
-  - title: "Every Fibonacci Tail from F_4 On Needs Exactly Five Colors"
+  - title: "Colouring thresholds for Fibonacci tail distance graphs"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25487931"
